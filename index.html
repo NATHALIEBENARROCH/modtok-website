@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="images/mark.png">
 <title>ModTok</title>
-<meta name="description" content="ModTok: one app to sort, style, save, share and sell the clothes you already own.">
+<meta name="description" content="ModTok: one app to sort, style, save, share and sell the clothes you already own. Free on the App Store.">
+<meta name="apple-itunes-app" content="app-id=6809963686">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Roboto+Slab:wght@300;400&display=swap">
 <style>
@@ -152,6 +153,64 @@ tr.us .y::before{background:var(--rose)}
 .mail a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.close .img{aspect-ratio:4/3}.close .txt{padding-left:var(--gut)}}
 
+/* App Store badge */
+.appstore{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;text-decoration:none;border-radius:12px;padding:8px 18px 8px 14px;border:1px solid #A6A6A6;line-height:1}
+.appstore svg{width:26px;height:26px;flex:0 0 auto}
+.appstore span{display:flex;flex-direction:column;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.45rem;letter-spacing:-.01em}
+.appstore small{font-size:.72rem;font-weight:500;letter-spacing:.01em;margin-bottom:3px}
+.appstore:hover{background:#222}
+.close .appstore{margin-top:28px}
+
+/* new in 1.1 */
+.new{background:var(--paper);scroll-margin-top:70px}
+.new .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.new .head p{color:var(--muted);max-width:42ch}
+.soon{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-left:10px;vertical-align:middle}
+.newgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.f .ic{width:44px;height:44px;border-radius:14px;background:#F3D9D6;color:var(--rose);display:grid;place-items:center;margin-bottom:14px}
+.f .ic svg{width:24px;height:24px}
+.f h3{font-family:var(--ui);font-weight:800;font-size:1.12rem}
+.f p{color:var(--muted);font-size:.97rem;margin-top:6px;line-height:1.45}
+.grp{grid-column:1/-1;font-family:var(--ui);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin:14px 0 -2px}
+.grp:first-child{margin-top:0}
+.newphone{position:sticky;top:90px;display:flex;flex-direction:column;gap:28px}
+.newphone figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.newphone p{color:var(--muted);font-size:.92rem;text-align:center}
+@media (max-width:860px){.newgrid{grid-template-columns:1fr}.newphone{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin-inline:auto;width:100%}}
+@media (max-width:560px){.feats{grid-template-columns:1fr}}
+
+/* fees */
+.fees{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fees strong{display:block;font-size:1.05rem}
+.fees span{color:var(--muted);font-size:.95rem}
+
+/* live shows */
+.live{background:var(--ink);color:var(--paper);scroll-margin-top:70px}
+.live h2{color:var(--pink)}
+.live .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.live .lede{color:var(--paper);margin-top:16px}
+.live ul{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid #3a3633}
+.live li{padding:14px 0;border-bottom:1px solid #3a3633;color:#D8CFC7}
+.live li b{color:var(--paper)}
+.onair{background:#2a2724;border-radius:28px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.onair .top{display:flex;justify-content:space-between;align-items:center}
+.badge-live{background:#E5484D;color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.12em;border-radius:6px;padding:4px 9px}
+.viewers{color:#B9B0A8;font-size:.9rem}
+.lot{margin-top:18px;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lot small{display:block;color:var(--muted);font-size:.85rem}
+.lot strong{font-size:1.05rem}
+.bid{text-align:right}
+.bid .amt{font-family:var(--display);font-size:1.9rem;color:var(--rose);line-height:1}
+.timer{font-weight:800;font-size:.85rem;color:var(--muted)}
+.chat{margin-top:14px;display:grid;gap:8px}
+.chat p{background:#3a3633;border-radius:14px;padding:9px 13px;font-size:.93rem;color:#E9E1DA;width:fit-content;max-width:90%}
+.chat b{color:var(--pink)}
+.bidbtn{margin-top:16px;display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:13px}
+.live .note{margin-top:22px;color:#B9B0A8;font-size:.92rem}
+@media (max-width:860px){.live .grid{grid-template-columns:1fr}}
+
 footer{padding-block:28px;font-size:.88rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 footer img{height:20px;width:auto}
@@ -168,10 +227,12 @@ footer img{height:20px;width:auto}
     <a class="brand" href="#top" aria-label="ModTok home"><img class="m" src="images/mark.png" alt=""><img class="w" src="images/logo.png" alt="ModTok"></a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
+      <a href="#new">What's new</a>
+      <a href="#live">Live shows</a>
       <a href="#sell">Sell</a>
       <a href="#who">Who it's for</a>
     </nav>
-    <a class="pill" href="#get">Get early access</a>
+    <a class="pill" href="https://apps.apple.com/app/modtok/id6809963686">Download</a>
   </div>
 </header>
 
@@ -184,10 +245,10 @@ footer img{height:20px;width:auto}
         <p class="sub">One app to sort, style, save, share and sell the clothes you already own.</p>
         <div class="ss" aria-label="What ModTok does"><a href="#sort">Sort</a><a href="#style">Style</a><a href="#save">Save</a><a class="add-pill" href="#add">+ Add</a><a href="#share">Share</a><a href="#sell-screen">Sell</a></div>
         <div class="cta">
-          <a class="pill pink" href="#get">Get early access</a>
+          <a class="appstore" href="https://apps.apple.com/app/modtok/id6809963686" aria-label="Download ModTok on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
           <a class="pill ghost" href="#how">See the app</a>
         </div>
-        <p class="status"><i aria-hidden="true"></i> Coming soon to the App Store in the U.S. and Canada</p>
+        <p class="status"><i aria-hidden="true"></i> Free on the App Store in the U.S. and Canada</p>
       </div>
       <div class="photo"><img src="images/hero.jpg" alt="A hand holding an iPhone showing the ModTok sign-in screen"></div>
     </div>
@@ -217,7 +278,7 @@ footer img{height:20px;width:auto}
           <p class="eyebrow" style="color:var(--pink)">How it works</p>
           <h2 style="margin-top:10px">Five taps to a better closet</h2>
         </div>
-        <p>These are real screens from ModTok 1.0 on iPhone.</p>
+        <p>These are real screens from ModTok on iPhone.</p>
       </div>
       <div class="phones">
         <div class="ph" id="sort"><div class="frame"><img src="images/screen-sort.jpg" alt="Sort screen: browse your wardrobe by category"></div><h3><b>1</b>Sort</h3><p>Photograph your clothes and file them by category.</p></div>
@@ -240,6 +301,66 @@ footer img{height:20px;width:auto}
             <p>Tap the pink + button. Take a photo, give it a name, choose its category. Done.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="new" id="new">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">What's new in ModTok 1.1</p>
+          <h2 style="margin-top:10px">Try it on. Sell the look.<span class="soon">Coming soon</span></h2>
+        </div>
+        <p>Our biggest update is on its way to the App Store this month. Download ModTok now and it arrives as a free update.</p>
+      </div>
+      <div class="newgrid">
+        <div class="feats">
+          <h3 class="grp">Style your closet</h3>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>AI virtual try-on</h3><p>See a piece on you, or on a model, before you buy it or wear it.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8l3 3m5-3l-8 8M14 14l2 2"/></svg></div><h3>Clean up background</h3><p>Knock out the background in one tap. ModTok cuts your piece out of the photo and puts it on clean white.</p></div>
+          <h3 class="grp">The Feed</h3>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>Outfit mosaics</h3><p>Post a saved outfit and every piece shows together in one picture.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h3>Likes and comments</h3><p>Tap the heart or double-tap to like. Comment on any look.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11.5l1.4 1.4 3-3.2"/></svg></div><h3>Follow and Find people</h3><p>Follow friends and sellers. Search by name or @username. Profiles show posts and saved looks.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></div><h3>Shop from posts</h3><p>Tag a piece you're selling. Friends tap it to buy.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Notifications and Activity</h3><p>Hear about new followers, likes, comments, sales and deliveries right away.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><h3>Safe by design</h3><p>Report or block anyone, and delete your own posts and comments.</p></div>
+          <h3 class="grp">Buy and sell</h3>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></div><h3>Sell a whole outfit</h3><p>List a saved look at one price. The pieces can still sell on their own.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></div><h3>Bundles</h3><p>Shop several pieces from one seller and pay one shipping, with up to 20% off the bundle.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg></div><h3>Prepaid shipping labels</h3><p>Tracked labels from $5.99. Sellers print, drop off, and buyers see Shipped and Delivered automatically.</p></div>
+          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></div><h3>Apple Pay</h3><p>Check out in one tap with Apple Pay, or pay by card.</p></div>
+          <div class="f" style="grid-column:1/-1;background:#F3D9D6;border-color:#EBC7C2"><div class="ic" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>No seller fees.</h3><p>Sellers keep 100% of their price. Buyers pay a small Buyer Protection fee ($0.70 + 5% of the item price), and get a full refund if something goes wrong.</p></div>
+        </div>
+        <div class="newphone"><figure><div class="frame"><img src="images/screen-photo.jpg" alt="ModTok Feed: a photo post of a printed dress, with a like and a caption" style="aspect-ratio:auto"></div><p>Share a photo of your look</p></figure><figure><div class="frame"><img src="images/screen-mosaic.jpg" alt="ModTok Feed: an outfit posted as a mosaic of a coat, dress, boots and bag" style="aspect-ratio:auto"></div><p>Or post an outfit from your closet</p></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="live" id="live">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow" style="color:var(--pink)">Coming soon</p>
+        <h2 style="margin-top:10px">ModTok Live: shop and sell in live shows</h2>
+        <p class="lede">Go live from your closet. Show each piece on video, chat with your audience, and sell it to the highest bidder in seconds.</p>
+        <ul>
+          <li><b>Live video and chat.</b> Buyers ask questions and you answer on camera.</li>
+          <li><b>Countdown bidding.</b> Each piece goes to the top bid when the timer hits zero.</li>
+          <li><b>Try on during the show.</b> Buyers see a piece on themselves before they bid.</li>
+          <li><b>Still no seller fees.</b> Sellers keep 100% of the winning bid.</li>
+        </ul>
+        <p class="note">Shows will start with an update next year. Turn on notifications in ModTok to hear when a seller you follow goes live.</p>
+      </div>
+      <div class="onair" aria-label="Preview of a ModTok Live show">
+        <div class="top"><span class="badge-live">LIVE</span><span class="viewers">48 watching</span></div>
+        <div class="chat">
+          <p><b>maya.closet</b> Is the coat true to size?</p>
+          <p><b>jules</b> Tried it on in the app, love it</p>
+          <p><b>sofia.style</b> Yes, fits like a medium. Bidding now!</p>
+        </div>
+        <div class="lot"><div><small>Now selling</small><strong>Camel wool coat</strong></div><div class="bid"><div class="amt">$42</div><div class="timer">0:08 left</div></div></div>
+        <span class="bidbtn" aria-hidden="true">Bid $45</span>
       </div>
     </div>
   </section>
@@ -300,11 +421,11 @@ footer img{height:20px;width:auto}
     <div class="split">
       <div class="img"><img src="images/closet.jpg" alt="ModTok's Saved outfits screen held in front of a closet" style="width:100%;height:100%;object-fit:cover"></div>
       <div class="txt">
-        <p class="eyebrow" style="color:#FBF3EF;opacity:.8">Coming soon to the App Store</p>
+        <p class="eyebrow" style="color:#FBF3EF;opacity:.8">Free on the App Store</p>
         <h2 style="margin-top:12px">Look better.<br>Live better.</h2>
-        <p>ModTok 1.0 is launching on iPhone in the U.S. and Canada. Want early access, or want to partner with us as a stylist, influencer or brand? Write to us.</p>
-        <a class="pill" href="mailto:info@modtokapp.com?subject=ModTok%20early%20access">Email us</a>
-        <p class="mail"><a href="mailto:info@modtokapp.com">info@modtokapp.com</a></p>
+        <p>ModTok is on iPhone in the U.S. and Canada. Want to partner with us as a stylist, influencer or brand? Write to us.</p>
+        <a class="appstore" href="https://apps.apple.com/app/modtok/id6809963686" aria-label="Download ModTok on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
+        <p class="mail">Partnerships: <a href="mailto:info@modtokapp.com?subject=ModTok%20partnership">info@modtokapp.com</a></p>
       </div>
     </div>
   </section>
