@@ -211,6 +211,27 @@ tr.us .y::before{background:var(--rose)}
 .live .note{margin-top:22px;color:#B9B0A8;font-size:.92rem}
 @media (max-width:860px){.live .grid{grid-template-columns:1fr}}
 
+/* plans */
+.plans{background:var(--linen);scroll-margin-top:70px}
+.plans .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.plan.hl{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plan .who{font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.plan.hl .who{color:var(--pink)}
+.plan.wh{background:#fff}
+.plan.pk{background:var(--pink);border-color:var(--pink);color:#fff}
+.plan.pk .who{color:#fff;opacity:.85}
+.plan.pk p,.plan.pk li{color:#fff}
+.plan.pk li::before{background:#fff}
+.plan h3{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1}
+.plan p{color:var(--muted);font-size:.98rem}
+.plan.hl p,.plan.hl li{color:#D8CFC7}
+.plan ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:9px}
+.plan li{position:relative;padding-left:22px;font-size:.96rem;line-height:1.45}
+.plan li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.plans .foot{margin-top:22px;color:var(--muted);font-size:.92rem}
+@media (max-width:900px){.plans .grid3{grid-template-columns:1fr}}
+
 footer{padding-block:28px;font-size:.88rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 footer img{height:20px;width:auto}
@@ -229,6 +250,7 @@ footer img{height:20px;width:auto}
       <a href="#how">How it works</a>
       <a href="#new">What's new</a>
       <a href="#live">Live shows</a>
+      <a href="#plans">Plans</a>
       <a href="#sell">Sell</a>
       <a href="#who">Who it's for</a>
     </nav>
@@ -363,6 +385,49 @@ footer img{height:20px;width:auto}
         <div class="lot"><div><small>Now selling</small><strong>Camel wool coat</strong></div><div class="bid"><div class="amt">$42</div><div class="timer">0:08 left</div></div></div>
         <span class="bidbtn" aria-hidden="true">Bid $45</span>
       </div>
+    </div>
+  </section>
+
+  <section class="plans" id="plans">
+    <div class="wrap">
+      <p class="eyebrow">Plans</p>
+      <h2 style="margin-top:10px">One app, three ways to use it<span class="soon">Coming soon</span></h2>
+      <p class="lede" style="margin-top:14px;max-width:46ch">Use ModTok for your own closet, or turn your style into a business.</p>
+      <div class="grid3">
+        <div class="plan wh">
+          <span class="who">For you</span>
+          <h3>Basic</h3>
+          <p>Everything ModTok does today, for your own wardrobe.</p>
+          <ul>
+            <li>Sort, style, save, share and sell</li>
+            <li>AI try-on and Clean up background</li>
+            <li>No seller fees when you sell</li>
+          </ul>
+        </div>
+        <div class="plan hl">
+          <span class="who">For stylists</span>
+          <h3>Stylist</h3>
+          <p>Run your styling business from one app.</p>
+          <ul>
+            <li>Invite your clients</li>
+            <li>Build their closets for them, so clients don't have to upload a thing</li>
+            <li>Send outfits straight to your clients</li>
+            <li>Charge your own setup fee and monthly plan, with live styling sessions</li>
+            <li>Get paid through ModTok. ModTok keeps just 10%</li>
+          </ul>
+        </div>
+        <div class="plan pk">
+          <span class="who">For creators</span>
+          <h3>Influencer</h3>
+          <p>Turn your followers into shoppers.</p>
+          <ul>
+            <li>Pro badge on your profile</li>
+            <li>A shareable "Shop my looks" page</li>
+            <li>Sell your pieces and outfits to your audience</li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot">Stylist and Influencer plans are coming in an update early next year. Stylists and creators who want early access can write to <a href="mailto:info@modtokapp.com?subject=ModTok%20Stylist%20and%20Influencer%20plans">info@modtokapp.com</a>.</p>
     </div>
   </section>
 
