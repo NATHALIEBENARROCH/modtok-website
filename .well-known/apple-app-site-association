@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "JVLM77U3MW.com.modtok.app",
+        "appIDs": ["JVLM77U3MW.com.modtok.app"],
+        "paths": ["/u/*", "/invite/*"],
+        "components": [
+          { "/": "/u/*", "comment": "A stylist's or influencer's page" },
+          { "/": "/invite/*", "comment": "A stylist's invite to a client" }
+        ]
+      }
+    ]
+  }
+}

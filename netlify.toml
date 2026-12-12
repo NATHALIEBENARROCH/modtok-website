@@ -1,3 +1,21 @@
 [build]
   publish = "."
   command = ""
+
+# Links shared from the app (modtokapp.com/u/ID and /invite/CODE).
+# With ModTok installed, iOS opens the app directly (see .well-known/apple-app-site-association).
+# Without it, this page offers "Open in ModTok" and the App Store.
+[[redirects]]
+  from = "/u/*"
+  to = "/open.html"
+  status = 200
+
+[[redirects]]
+  from = "/invite/*"
+  to = "/open.html"
+  status = 200
+
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
