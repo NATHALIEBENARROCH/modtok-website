@@ -187,10 +187,10 @@ tr.us .y::before{background:var(--rose)}
 .fees span{color:var(--muted);font-size:.95rem}
 
 /* live shows */
-.tryon{background:var(--linen);scroll-margin-top:70px}
-.tryon .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
-.tryon .head p{color:var(--muted);max-width:40ch}
-.tsteps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:clamp(10px,2vw,22px);margin-top:44px}
+.tryon{scroll-margin-top:90px;margin:40px 0 56px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.tryh{font-family:var(--display);font-weight:400;color:var(--ink);font-size:clamp(1.5rem,2.6vw,2rem)}
+.tryp{color:var(--muted);max-width:52ch;margin-top:6px}
+.tsteps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:clamp(10px,2vw,22px);margin-top:30px}
 .tsteps figure{margin:0;display:flex;flex-direction:column;gap:14px}
 .tsteps .frame img{aspect-ratio:568/1035}
 .tsteps .photo-card{border-radius:30px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
@@ -353,6 +353,18 @@ footer img{height:20px;width:auto}
         </div>
         <p>The biggest update yet. Free for everyone: just update ModTok from the App Store.</p>
       </div>
+      <div class="tryon" id="tryon">
+        <h3 class="tryh">See the whole outfit on you</h3>
+        <p class="tryp">Pick a jacket, pants, shoes and a bag from your closet. ModTok dresses your own photo in the whole look in about 30 seconds.</p>
+        <div class="tsteps">
+        <figure><div class="photo-card"><img src="images/tryon-before.jpg" alt="A woman sitting on a seaside wall in a blue printed shirt and shorts" loading="lazy"></div><figcaption><b>1. Your photo</b><span>Any photo of you</span></figcaption></figure>
+        <span class="arrow" aria-hidden="true">+</span>
+        <figure><div class="frame"><img src="images/tryon-outfit.jpg" alt="ModTok Try it on screen with a red tweed jacket, cuffed jeans, red pumps and a black bag" loading="lazy"></div><figcaption><b>2. Your outfit</b><span>Pieces from your closet</span></figcaption></figure>
+        <span class="arrow" aria-hidden="true">=</span>
+        <figure><div class="frame"><img src="images/tryon-result.jpg" alt="ModTok AI preview: the same woman now wearing the red jacket, jeans, red pumps and black bag" loading="lazy"></div><figcaption><b>3. You, wearing it</b><span>Before you buy it or wear it</span></figcaption></figure>
+      </div>
+        <p class="tnote">Real screens from ModTok on iPhone. Try-on images are AI previews.</p>
+      </div>
       <div class="newgrid">
         <div class="feats">
           <h3 class="grp">Style your closet</h3>
@@ -374,26 +386,6 @@ footer img{height:20px;width:auto}
         </div>
         <div class="newphone"><figure><div class="frame"><img src="images/screen-photo.jpg" alt="ModTok Feed: a photo post of a printed dress, with a like and a caption" style="aspect-ratio:auto"></div><p>Share a photo of your look</p></figure><figure><div class="frame"><img src="images/screen-mosaic.jpg" alt="ModTok Feed: an outfit posted as a mosaic of a coat, dress, boots and bag" style="aspect-ratio:auto"></div><p>Or post an outfit from your closet</p></figure></div>
       </div>
-    </div>
-  </section>
-
-  <section class="tryon" id="tryon">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="eyebrow">Virtual try-on</p>
-          <h2 style="margin-top:10px">See the whole outfit on you</h2>
-        </div>
-        <p>Pick a jacket, pants, shoes and a bag from your closet. ModTok dresses your own photo in the whole look in about 30 seconds.</p>
-      </div>
-      <div class="tsteps">
-        <figure><div class="photo-card"><img src="images/tryon-before.jpg" alt="A woman sitting on a seaside wall in a blue printed shirt and shorts" loading="lazy"></div><figcaption><b>1. Your photo</b><span>Any photo of you</span></figcaption></figure>
-        <span class="arrow" aria-hidden="true">+</span>
-        <figure><div class="frame"><img src="images/tryon-outfit.jpg" alt="ModTok Try it on screen with a red tweed jacket, cuffed jeans, red pumps and a black bag" loading="lazy"></div><figcaption><b>2. Your outfit</b><span>Pieces from your closet</span></figcaption></figure>
-        <span class="arrow" aria-hidden="true">=</span>
-        <figure><div class="frame"><img src="images/tryon-result.jpg" alt="ModTok AI preview: the same woman now wearing the red jacket, jeans, red pumps and black bag" loading="lazy"></div><figcaption><b>3. You, wearing it</b><span>Before you buy it or wear it</span></figcaption></figure>
-      </div>
-      <p class="tnote">Real screens from ModTok on iPhone. Try-on images are AI previews.</p>
     </div>
   </section>
 
