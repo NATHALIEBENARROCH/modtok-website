@@ -166,8 +166,8 @@ tr.us .y::before{background:var(--rose)}
 .new .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 .new .head p{color:var(--muted);max-width:42ch}
 .soon{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-left:10px;vertical-align:middle}
-.newgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
-.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.newgrid{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
 .f .ic{width:44px;height:44px;border-radius:14px;background:#F3D9D6;color:var(--rose);display:grid;place-items:center;margin-bottom:14px}
 .f .ic svg{width:24px;height:24px}
@@ -187,6 +187,21 @@ tr.us .y::before{background:var(--rose)}
 .fees span{color:var(--muted);font-size:.95rem}
 
 /* live shows */
+.tryon{scroll-margin-top:90px;margin:40px 0 56px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.tryh{font-family:var(--display);font-weight:400;color:var(--ink);font-size:clamp(1.5rem,2.6vw,2rem)}
+.tryp{color:var(--muted);max-width:52ch;margin-top:6px}
+.tsteps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:clamp(10px,2vw,22px);margin-top:30px}
+.tsteps figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.tsteps .frame img{aspect-ratio:568/1035}
+.tsteps .photo-card{border-radius:30px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
+.tsteps .photo-card img{width:100%;aspect-ratio:568/1035;object-fit:cover;display:block}
+.tsteps figcaption{text-align:center}
+.tsteps figcaption b{display:block;font-weight:900;font-size:1.15rem}
+.tsteps figcaption span{color:var(--muted);font-size:.95rem}
+.tsteps .arrow{font-size:2rem;color:var(--rose);font-family:var(--display)}
+.tnote{margin-top:30px;text-align:center;color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.tsteps{grid-template-columns:1fr 1fr 1fr;gap:12px}.tsteps .arrow{display:none}.tsteps figcaption b{font-size:1rem}.tsteps figcaption span{font-size:.85rem}.tsteps .frame{border-radius:22px;padding:5px}.tsteps .frame img{border-radius:18px}.tsteps .photo-card{border-radius:22px}}
+@media (max-width:560px){.tsteps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.tsteps figure{flex:0 0 68%;scroll-snap-align:start}}
 .live{background:var(--ink);color:var(--paper);scroll-margin-top:70px}
 .live h2{color:var(--pink)}
 .live .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
@@ -212,6 +227,20 @@ tr.us .y::before{background:var(--rose)}
 @media (max-width:860px){.live .grid{grid-template-columns:1fr}}
 
 /* plans */
+.feedblock{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,520px);gap:clamp(24px,4vw,56px);margin-top:64px;padding-top:56px;border-top:1px solid var(--line);align-items:start;scroll-margin-top:90px}
+.fbphones{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.feedblock{grid-template-columns:1fr}.fbphones{order:-1;max-width:560px;margin-inline:auto;width:100%}}
+.styleme{margin-top:0;padding-top:0;border-top:0;margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.smsteps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.smsteps li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.smsteps b{display:block;font-weight:900}.smsteps span{color:var(--muted);font-size:.95rem}
+.who-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(24px,4vw,56px);align-items:center;margin-top:10px}
+.who-pick ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.who-pick li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.who-pick li b{display:block;font-weight:900}
+.who-pick li span{color:var(--muted);font-size:.97rem}
+.who-pick .frame img{aspect-ratio:642/851}
+@media (max-width:860px){.who-pick{grid-template-columns:1fr}.who-pick .frame{max-width:320px;margin-inline:auto}}
 .plans{background:var(--linen);scroll-margin-top:70px}
 .plans .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .plan{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
@@ -249,8 +278,11 @@ footer img{height:20px;width:auto}
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#new">New</a>
+      <a href="#tryon">Try it on</a>
+      <a href="#styleme">Style me</a>
+      <a href="#feed">Feed</a>
       <a href="#live">Live shows</a>
-      <a href="#plans">Plans</a>
+      <a href="#plans">Stylists</a>
       <a href="#sell">Sell</a>
       <a href="#who">Who it's for</a>
     </nav>
@@ -337,18 +369,37 @@ footer img{height:20px;width:auto}
         </div>
         <p>The biggest update yet. Free for everyone: just update ModTok from the App Store.</p>
       </div>
+      <div class="tryon" id="tryon">
+        <h3 class="tryh">See the whole outfit on you</h3>
+        <p class="tryp">Pick a jacket, pants, shoes and a bag from your closet. ModTok dresses your own photo in the whole look in about 30 seconds.</p>
+        <div class="tsteps">
+        <figure><div class="photo-card"><img src="images/tryon-before.jpg" alt="A woman sitting on a seaside wall in a blue printed shirt and shorts" loading="lazy"></div><figcaption><b>1. Your photo</b><span>Any photo of you</span></figcaption></figure>
+        <span class="arrow" aria-hidden="true">+</span>
+        <figure><div class="frame"><img src="images/tryon-outfit.jpg" alt="ModTok Try it on screen with a red tweed jacket, cuffed jeans, red pumps and a black bag" loading="lazy"></div><figcaption><b>2. Your outfit</b><span>Pieces from your closet</span></figcaption></figure>
+        <span class="arrow" aria-hidden="true">=</span>
+        <figure><div class="frame"><img src="images/tryon-result.jpg" alt="ModTok AI preview: the same woman now wearing the red jacket, jeans, red pumps and black bag" loading="lazy"></div><figcaption><b>3. You, wearing it</b><span>Before you buy it or wear it</span></figcaption></figure>
+      </div>
+        <p class="tnote">Real screens from ModTok on iPhone. Try-on images are AI previews.</p>
+      </div>
+      <div class="feedblock styleme" id="styleme">
+        <div class="fbtext">
+          <h3 class="tryh">Style me: your AI stylist</h3>
+          <p class="tryp">Nothing to wear? Tap Style me, pick the occasion and the weather, and add a wish like "wear my red bag". ModTok puts together 3 outfits from your own closet.</p>
+          <ol class="smsteps">
+            <li><b>Wear it</b><span>Send any look to the Style screen.</span></li>
+            <li><b>Try it on</b><span>See the whole outfit on your own photo.</span></li>
+            <li><b>Save it</b><span>Keep it under the occasion, ready when you are.</span></li>
+            <li><b>Complete the look</b><span>ModTok suggests what's missing, with pieces for sale on ModTok.</span></li>
+          </ol>
+          <p class="tryp" style="margin-top:16px">Want a real person? Stylists on ModTok can style your closet for you.</p>
+        </div>
+        <div class="newphone fbphones"><figure><div class="frame"><img src="images/styleme-ask.jpg" alt="Style me screen: choose Date night, Mild weather, and wear my red bag" loading="lazy"></div><p>Tell it where you're going</p></figure><figure><div class="frame"><img src="images/styleme-looks.jpg" alt="Style me results: outfits from your closet with Wear this, Try it on and Save" loading="lazy"></div><p>Get outfits from your closet</p></figure></div>
+      </div>
       <div class="newgrid">
         <div class="feats">
           <h3 class="grp">Style your closet</h3>
           <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>AI virtual try-on</h3><p>See a piece on you, or on a model, before you buy it or wear it.</p></div>
           <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8l3 3m5-3l-8 8M14 14l2 2"/></svg></div><h3>Clean up background</h3><p>Knock out the background in one tap. ModTok cuts your piece out of the photo and puts it on clean white.</p></div>
-          <h3 class="grp">The Feed</h3>
-          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>Outfit mosaics</h3><p>Post a saved outfit and every piece shows together in one picture.</p></div>
-          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h3>Likes and comments</h3><p>Tap the heart or double-tap to like. Comment on any look.</p></div>
-          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11.5l1.4 1.4 3-3.2"/></svg></div><h3>Follow and Find people</h3><p>Follow friends and sellers. Search by name or @username. Profiles show posts and saved looks.</p></div>
-          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></div><h3>Shop from posts</h3><p>Tag a piece you're selling. Friends tap it to buy.</p></div>
-          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Notifications and Activity</h3><p>Hear about new followers, likes, comments, sales and deliveries right away.</p></div>
-          <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><h3>Safe by design</h3><p>Report or block anyone, and delete your own posts and comments.</p></div>
           <h3 class="grp">Buy and sell</h3>
           <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></div><h3>Sell a whole outfit</h3><p>List a saved look at one price. The pieces can still sell on their own.</p></div>
           <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></div><h3>Bundles</h3><p>Shop several pieces from one seller and pay one shipping, with up to 20% off the bundle.</p></div>
@@ -356,7 +407,21 @@ footer img{height:20px;width:auto}
           <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></div><h3>Apple Pay</h3><p>Check out in one tap with Apple Pay, or pay by card.</p></div>
           <div class="f" style="grid-column:1/-1;background:#F3D9D6;border-color:#EBC7C2"><div class="ic" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>No seller fees.</h3><p>Sellers keep 100% of their price. Buyers pay a small Buyer Protection fee ($0.70 + 5% of the item price), and get a full refund if something goes wrong.</p></div>
         </div>
-        <div class="newphone"><figure><div class="frame"><img src="images/screen-photo.jpg" alt="ModTok Feed: a photo post of a printed dress, with a like and a caption" style="aspect-ratio:auto"></div><p>Share a photo of your look</p></figure><figure><div class="frame"><img src="images/screen-mosaic.jpg" alt="ModTok Feed: an outfit posted as a mosaic of a coat, dress, boots and bag" style="aspect-ratio:auto"></div><p>Or post an outfit from your closet</p></figure></div>
+      </div>
+      <div class="feedblock" id="feed">
+        <div class="fbtext">
+          <h3 class="tryh">The Feed</h3>
+          <p class="tryp">Your style, out loud. Post a photo of your look or an outfit straight from your closet, and your friends can like it, comment, follow you and shop the pieces you tag, right from the post.</p>
+          <div class="feats" style="margin-top:22px">
+              <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>Outfit mosaics</h3><p>Post a saved outfit and every piece shows together in one picture.</p></div>
+              <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h3>Likes and comments</h3><p>Tap the heart or double-tap to like. Comment on any look.</p></div>
+              <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11.5l1.4 1.4 3-3.2"/></svg></div><h3>Follow and Find people</h3><p>Follow friends and sellers. Search by name or @username. Profiles show posts and saved looks.</p></div>
+              <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></div><h3>Shop from posts</h3><p>Tag a piece you're selling. Friends tap it to buy.</p></div>
+              <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Notifications and Activity</h3><p>Hear about new followers, likes, comments, sales and deliveries right away.</p></div>
+              <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><h3>Safe by design</h3><p>Report or block anyone, and delete your own posts and comments.</p></div>
+          </div>
+        </div>
+        <div class="newphone fbphones"><figure><div class="frame"><img src="images/screen-photo.jpg" alt="ModTok Feed: a photo post of a printed dress, with a like and a caption" style="aspect-ratio:auto"></div><p>Share a photo of your look</p></figure><figure><div class="frame"><img src="images/screen-mosaic.jpg" alt="ModTok Feed: an outfit posted as a mosaic of a coat, dress, boots and bag" style="aspect-ratio:auto"></div><p>Or post an outfit from your closet</p></figure></div>
       </div>
     </div>
   </section>
@@ -390,9 +455,19 @@ footer img{height:20px;width:auto}
 
   <section class="plans" id="plans">
     <div class="wrap">
-      <p class="eyebrow">Plans</p>
-      <h2 style="margin-top:10px">One app, three ways to use it<span class="soon">Coming soon</span></h2>
-      <p class="lede" style="margin-top:14px;max-width:46ch">Use ModTok for your own closet, or turn your style into a business.</p>
+      <div class="who-pick">
+        <div>
+          <p class="eyebrow">For stylists and influencers</p>
+          <h2 style="margin-top:10px">One app, three ways to use it<span class="soon">Coming soon</span></h2>
+          <p class="lede" style="margin-top:14px;max-width:46ch">Use ModTok for your own closet, or turn your style into a business. You choose when you sign up.</p>
+          <ol>
+            <li><b>For myself</b><span>Organize your closet, style your outfits, buy and sell.</span></li>
+            <li><b>I'm a stylist</b><span>Set up and style your clients' closets, and get paid for it.</span></li>
+            <li><b>I'm an influencer</b><span>Share your looks and let your followers shop them.</span></li>
+          </ol>
+        </div>
+        <div class="frame"><img src="images/screen-signup.jpg" alt="ModTok sign-up screen: Who are you using ModTok for? For myself, I'm a stylist, or I'm an influencer" loading="lazy"></div>
+      </div>
       <div class="grid3">
         <div class="plan wh">
           <span class="who">For you</span>
