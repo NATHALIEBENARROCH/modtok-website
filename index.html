@@ -230,6 +230,10 @@ tr.us .y::before{background:var(--rose)}
 .feedblock{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,520px);gap:clamp(24px,4vw,56px);margin-top:64px;padding-top:56px;border-top:1px solid var(--line);align-items:start;scroll-margin-top:90px}
 .fbphones{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:860px){.feedblock{grid-template-columns:1fr}.fbphones{order:-1;max-width:560px;margin-inline:auto;width:100%}}
+.styleme{margin-top:0;padding-top:0;border-top:0;margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.smsteps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.smsteps li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.smsteps b{display:block;font-weight:900}.smsteps span{color:var(--muted);font-size:.95rem}
 .who-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(24px,4vw,56px);align-items:center;margin-top:10px}
 .who-pick ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
 .who-pick li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
@@ -275,6 +279,7 @@ footer img{height:20px;width:auto}
       <a href="#how">How it works</a>
       <a href="#new">New</a>
       <a href="#tryon">Try it on</a>
+      <a href="#styleme">Style me</a>
       <a href="#feed">Feed</a>
       <a href="#live">Live shows</a>
       <a href="#plans">Stylists</a>
@@ -375,6 +380,20 @@ footer img{height:20px;width:auto}
         <figure><div class="frame"><img src="images/tryon-result.jpg" alt="ModTok AI preview: the same woman now wearing the red jacket, jeans, red pumps and black bag" loading="lazy"></div><figcaption><b>3. You, wearing it</b><span>Before you buy it or wear it</span></figcaption></figure>
       </div>
         <p class="tnote">Real screens from ModTok on iPhone. Try-on images are AI previews.</p>
+      </div>
+      <div class="feedblock styleme" id="styleme">
+        <div class="fbtext">
+          <h3 class="tryh">Style me: your AI stylist</h3>
+          <p class="tryp">Nothing to wear? Tap Style me, pick the occasion and the weather, and add a wish like "wear my red bag". ModTok puts together 3 outfits from your own closet.</p>
+          <ol class="smsteps">
+            <li><b>Wear it</b><span>Send any look to the Style screen.</span></li>
+            <li><b>Try it on</b><span>See the whole outfit on your own photo.</span></li>
+            <li><b>Save it</b><span>Keep it under the occasion, ready when you are.</span></li>
+            <li><b>Complete the look</b><span>ModTok suggests what's missing, with pieces for sale on ModTok.</span></li>
+          </ol>
+          <p class="tryp" style="margin-top:16px">Want a real person? Stylists on ModTok can style your closet for you.</p>
+        </div>
+        <div class="newphone fbphones"><figure><div class="frame"><img src="images/styleme-ask.jpg" alt="Style me screen: choose Date night, Mild weather, and wear my red bag" loading="lazy"></div><p>Tell it where you're going</p></figure><figure><div class="frame"><img src="images/styleme-looks.jpg" alt="Style me results: outfits from your closet with Wear this, Try it on and Save" loading="lazy"></div><p>Get outfits from your closet</p></figure></div>
       </div>
       <div class="newgrid">
         <div class="feats">
