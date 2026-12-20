@@ -234,6 +234,8 @@ tr.us .y::before{background:var(--rose)}
 .smsteps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .smsteps li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .smsteps b{display:block;font-weight:900}.smsteps span{color:var(--muted);font-size:.95rem}
+.brands{background:var(--paper);scroll-margin-top:70px}
+.fbphones.one{grid-template-columns:1fr;max-width:280px;margin-inline:auto}
 .who-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(24px,4vw,56px);align-items:center;margin-top:10px}
 .who-pick ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
 .who-pick li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
@@ -242,7 +244,7 @@ tr.us .y::before{background:var(--rose)}
 .who-pick .frame img{aspect-ratio:642/851}
 @media (max-width:860px){.who-pick{grid-template-columns:1fr}.who-pick .frame{max-width:320px;margin-inline:auto}}
 .plans{background:var(--linen);scroll-margin-top:70px}
-.plans .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.plans .grid3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
 .plan{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
 .plan.hl{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .plan .who{font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
@@ -259,7 +261,9 @@ tr.us .y::before{background:var(--rose)}
 .plan li{position:relative;padding-left:22px;font-size:.96rem;line-height:1.45}
 .plan li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--pink)}
 .plans .foot{margin-top:22px;color:var(--muted);font-size:.92rem}
-@media (max-width:900px){.plans .grid3{grid-template-columns:1fr}}
+@media (max-width:1100px){.plans .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.plans .grid3{grid-template-columns:1fr}}
+.plan .soon{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 10px}
 
 footer{padding-block:28px;font-size:.88rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
@@ -282,6 +286,7 @@ footer img{height:20px;width:auto}
       <a href="#styleme">Style me</a>
       <a href="#feed">Feed</a>
       <a href="#live">Live shows</a>
+      <a href="#brands">Brands</a>
       <a href="#plans">Stylists</a>
       <a href="#sell">Sell</a>
       <a href="#who">Who it's for</a>
@@ -408,6 +413,19 @@ footer img{height:20px;width:auto}
           <div class="f" style="grid-column:1/-1;background:#F3D9D6;border-color:#EBC7C2"><div class="ic" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>No seller fees.</h3><p>Sellers keep 100% of their price. Buyers pay a small Buyer Protection fee ($0.70 + 5% of the item price), and get a full refund if something goes wrong.</p></div>
         </div>
       </div>
+      <div class="feedblock styleme" id="outfit">
+        <div class="fbtext">
+          <h3 class="tryh">One outfit, every option</h3>
+          <p class="tryp">Open any saved outfit and decide what it becomes next.</p>
+          <ol class="smsteps">
+            <li><b>Try on the whole outfit</b><span>See every piece on your own photo at once.</span></li>
+            <li><b>Share Outfit</b><span>Post it to the Feed or send it to a friend.</span></li>
+            <li><b>Sell Outfit</b><span>List the whole look at one price. The pieces can still sell on their own.</span></li>
+            <li><b>Edit Outfit</b><span>Swap a piece, add a photo of you wearing it, change the occasion.</span></li>
+          </ol>
+        </div>
+        <div class="newphone fbphones one"><figure><div class="frame"><img src="images/outfit-options.jpg" alt="An outfit page in ModTok with Try on the whole outfit, Share Outfit, Sell Outfit and Edit Outfit buttons" loading="lazy"></div><p>Try it on, share it or sell it</p></figure></div>
+      </div>
       <div class="feedblock" id="feed">
         <div class="fbtext">
           <h3 class="tryh">The Feed</h3>
@@ -453,17 +471,36 @@ footer img{height:20px;width:auto}
     </div>
   </section>
 
+  <section class="brands" id="brands">
+    <div class="wrap feedblock" style="margin-top:0;padding-top:0;border-top:0">
+      <div class="fbtext">
+        <p class="eyebrow">For brands</p>
+        <h2 style="margin-top:10px">This is how you build a collection<span class="soon">Coming soon</span></h2>
+        <p class="tryp" style="font-size:1.05rem">Put your collection where shoppers style their outfits. Upload it, sell every size, and tag every print so shoppers find it.</p>
+        <ol class="smsteps">
+          <li><b>Add your collection</b><span>Upload up to 30 photos at a time. ModTok cleans up the backgrounds.</span></li>
+          <li><b>Add your prints</b><span>Drag a square onto the fabric, name it (Floral, Leopard, Paisley or your own) and it becomes a swatch, just like a color.</span></li>
+          <li><b>List every size</b><span>Set how many you have in each size. Stock updates by itself when a piece sells.</span></li>
+          <li><b>Shoppers try it on</b><span>Buyers see your pieces on their own photo before they buy, with a prepaid label for every order.</span></li>
+        </ol>
+        <p class="tryp" style="margin-top:16px">Free for your first 3 months, then ModTok keeps 10% of each sale.</p>
+      </div>
+      <div class="newphone fbphones"><figure><div class="frame"><img src="images/brand-studio.jpg" alt="ModTok Brand studio: Add your collection, List a piece, and pieces for sale with stock in each size" loading="lazy"></div><p>Your Brand studio</p></figure><figure><div class="frame"><img src="images/add-print.jpg" alt="ModTok Add a print: drag the square onto the print, then name it" loading="lazy"></div><p>Add a print</p></figure></div>
+    </div>
+  </section>
+
   <section class="plans" id="plans">
     <div class="wrap">
       <div class="who-pick">
         <div>
-          <p class="eyebrow">For stylists and influencers</p>
-          <h2 style="margin-top:10px">One app, three ways to use it</h2>
+          <p class="eyebrow">For stylists, influencers and brands</p>
+          <h2 style="margin-top:10px">One app, four ways to use it</h2>
           <p class="lede" style="margin-top:14px;max-width:46ch">Use ModTok for your own closet, or turn your style into a business. You choose when you sign up.</p>
           <ol>
             <li><b>For myself</b><span>Organize your closet, style your outfits, buy and sell.</span></li>
             <li><b>I'm a stylist</b><span>Set up and style your clients' closets, and get paid for it.</span></li>
             <li><b>I'm an influencer</b><span>Share your looks and let your followers shop them.</span></li>
+            <li><b>I'm a brand</b><span>Upload your collection and sell new pieces in every size. Coming in the next update.</span></li>
           </ol>
         </div>
         <div class="frame"><img src="images/screen-signup.jpg" alt="ModTok sign-up screen: Who are you using ModTok for? For myself, I'm a stylist, or I'm an influencer" loading="lazy"></div>
@@ -501,8 +538,21 @@ footer img{height:20px;width:auto}
             <li>Sell your pieces and outfits to your audience</li>
           </ul>
         </div>
+        <div class="plan wh">
+          <span class="who">For brands</span>
+          <h3>Brand</h3>
+          <span class="soon">Coming soon</span>
+          <p>Put your collection where shoppers style their outfits.</p>
+          <ul>
+            <li>Upload your whole collection, up to 30 photos at a time</li>
+            <li>Sell new pieces in every size, with stock</li>
+            <li>Shoppers try your pieces on with AI before they buy</li>
+            <li>Prepaid shipping labels for every order</li>
+            <li>Free for your first 3 months, then ModTok keeps 10% of each sale</li>
+          </ul>
+        </div>
       </div>
-      <p class="foot">Stylist and Influencer modes are in ModTok now: choose one when you sign up. Questions? Write to <a href="mailto:info@modtokapp.com?subject=ModTok%20Stylist%20and%20Influencer%20plans">info@modtokapp.com</a>.</p>
+      <p class="foot">Stylist and Influencer modes are in ModTok now: choose one when you sign up. Brand mode comes in the next update. Brands, questions? Write to <a href="mailto:info@modtokapp.com?subject=ModTok%20plans">info@modtokapp.com</a>.</p>
     </div>
   </section>
 
