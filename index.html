@@ -234,6 +234,8 @@ tr.us .y::before{background:var(--rose)}
 .smsteps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .smsteps li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .smsteps b{display:block;font-weight:900}.smsteps span{color:var(--muted);font-size:.95rem}
+.brands{background:var(--paper);scroll-margin-top:70px}
+.fbphones.one{grid-template-columns:1fr;max-width:280px;margin-inline:auto}
 .who-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(24px,4vw,56px);align-items:center;margin-top:10px}
 .who-pick ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
 .who-pick li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
@@ -284,6 +286,7 @@ footer img{height:20px;width:auto}
       <a href="#styleme">Style me</a>
       <a href="#feed">Feed</a>
       <a href="#live">Live shows</a>
+      <a href="#brands">Brands</a>
       <a href="#plans">Stylists</a>
       <a href="#sell">Sell</a>
       <a href="#who">Who it's for</a>
@@ -410,6 +413,19 @@ footer img{height:20px;width:auto}
           <div class="f" style="grid-column:1/-1;background:#F3D9D6;border-color:#EBC7C2"><div class="ic" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>No seller fees.</h3><p>Sellers keep 100% of their price. Buyers pay a small Buyer Protection fee ($0.70 + 5% of the item price), and get a full refund if something goes wrong.</p></div>
         </div>
       </div>
+      <div class="feedblock styleme" id="outfit">
+        <div class="fbtext">
+          <h3 class="tryh">One outfit, every option</h3>
+          <p class="tryp">Open any saved outfit and decide what it becomes next.</p>
+          <ol class="smsteps">
+            <li><b>Try on the whole outfit</b><span>See every piece on your own photo at once.</span></li>
+            <li><b>Share Outfit</b><span>Post it to the Feed or send it to a friend.</span></li>
+            <li><b>Sell Outfit</b><span>List the whole look at one price. The pieces can still sell on their own.</span></li>
+            <li><b>Edit Outfit</b><span>Swap a piece, add a photo of you wearing it, change the occasion.</span></li>
+          </ol>
+        </div>
+        <div class="newphone fbphones one"><figure><div class="frame"><img src="images/outfit-options.jpg" alt="An outfit page in ModTok with Try on the whole outfit, Share Outfit, Sell Outfit and Edit Outfit buttons" loading="lazy"></div><p>Try it on, share it or sell it</p></figure></div>
+      </div>
       <div class="feedblock" id="feed">
         <div class="fbtext">
           <h3 class="tryh">The Feed</h3>
@@ -452,6 +468,24 @@ footer img{height:20px;width:auto}
         <div class="lot"><div><small>Now selling</small><strong>Camel wool coat</strong></div><div class="bid"><div class="amt">$42</div><div class="timer">0:08 left</div></div></div>
         <span class="bidbtn" aria-hidden="true">Bid $45</span>
       </div>
+    </div>
+  </section>
+
+  <section class="brands" id="brands">
+    <div class="wrap feedblock" style="margin-top:0;padding-top:0;border-top:0">
+      <div class="fbtext">
+        <p class="eyebrow">For brands</p>
+        <h2 style="margin-top:10px">This is how you build a collection<span class="soon">Coming soon</span></h2>
+        <p class="tryp" style="font-size:1.05rem">Put your collection where shoppers style their outfits. Upload it, sell every size, and tag every print so shoppers find it.</p>
+        <ol class="smsteps">
+          <li><b>Add your collection</b><span>Upload up to 30 photos at a time. ModTok cleans up the backgrounds.</span></li>
+          <li><b>Add your prints</b><span>Drag a square onto the fabric, name it (Floral, Leopard, Paisley or your own) and it becomes a swatch, just like a color.</span></li>
+          <li><b>List every size</b><span>Set how many you have in each size. Stock updates by itself when a piece sells.</span></li>
+          <li><b>Shoppers try it on</b><span>Buyers see your pieces on their own photo before they buy, with a prepaid label for every order.</span></li>
+        </ol>
+        <p class="tryp" style="margin-top:16px">Free for your first 3 months, then ModTok keeps 10% of each sale.</p>
+      </div>
+      <div class="newphone fbphones"><figure><div class="frame"><img src="images/brand-studio.jpg" alt="ModTok Brand studio: Add your collection, List a piece, and pieces for sale with stock in each size" loading="lazy"></div><p>Your Brand studio</p></figure><figure><div class="frame"><img src="images/add-print.jpg" alt="ModTok Add a print: drag the square onto the print, then name it" loading="lazy"></div><p>Add a print</p></figure></div>
     </div>
   </section>
 
