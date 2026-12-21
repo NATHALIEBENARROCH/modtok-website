@@ -250,6 +250,9 @@ tr.us .y::before{background:var(--rose)}
 .sharesec .tnote{color:#B9B0A8}.sharesec .tnote strong{color:var(--paper)}
 @media (max-width:860px){.sharesteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.sharesteps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.sharesteps figure{flex:0 0 68%;scroll-snap-align:start}}
+.flowblock{margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.flowblock .sharesteps figcaption span{color:var(--muted)}
+.flowblock .frame img{aspect-ratio:588/1158!important;object-fit:cover;object-position:top}
 .who-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(24px,4vw,56px);align-items:center;margin-top:10px}
 .who-pick ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
 .who-pick li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
@@ -441,18 +444,15 @@ footer img{height:20px;width:auto}
         </div>
         <div class="newphone fbphones"><figure><div class="frame"><img src="images/v13-cat-edit.jpg" alt="Edit categories in ModTok: Womenswear, Menswear, Show all, and switches for each category" loading="lazy" style="aspect-ratio:auto"></div><p>Pick your set</p></figure><figure><div class="frame"><img src="images/v13-cat-new.jpg" alt="ModTok Sort tab with a new Browse your scarves category" loading="lazy" style="aspect-ratio:auto"></div><p>Your new category is ready</p></figure></div>
       </div>
-      <div class="feedblock styleme" id="outfit">
-        <div class="fbtext">
-          <h3 class="tryh">One outfit, every option</h3>
-          <p class="tryp">Open any saved outfit and decide what it becomes next.</p>
-          <ol class="smsteps">
-            <li><b>Try on the whole outfit</b><span>See every piece on your own photo at once.</span></li>
-            <li><b>Share Outfit</b><span>Post it to the Feed or send it to a friend.</span></li>
-            <li><b>Sell Outfit</b><span>List the whole look at one price. The pieces can still sell on their own.</span></li>
-            <li><b>Edit Outfit</b><span>Swap a piece, add a photo of you wearing it, change the occasion.</span></li>
-          </ol>
+      <div class="flowblock" id="outfit">
+        <h3 class="tryh">Style it. Save it. Share, edit or sell it.</h3>
+        <p class="tryp">Build a look in seconds, keep it, and decide what it becomes next.</p>
+        <div class="sharesteps">
+          <figure><div class="frame"><img src="images/v13-flow-style.jpg" alt="ModTok Style screen: swipe a jacket and jeans left or right to pick" loading="lazy"></div><figcaption><b>1. Style</b><span>Swipe each piece left or right to pick</span></figcaption></figure>
+          <figure><div class="frame"><img src="images/v13-flow-save.jpg" alt="Bottom of the Style screen with Share Outfit and Save Outfit buttons" loading="lazy"></div><figcaption><b>2. Save or share</b><span>Save Outfit, or Share Outfit right away</span></figcaption></figure>
+          <figure><div class="frame"><img src="images/v13-flow-outfit.jpg" alt="A saved outfit page with a photo wearing the look and share and edit buttons" loading="lazy"></div><figcaption><b>3. Wear it</b><span>Add a photo of you wearing the look</span></figcaption></figure>
+          <figure><div class="frame"><img src="images/v13-flow-options.jpg" alt="Outfit page with Try on the whole outfit, Share Outfit, Sell Outfit and Edit Outfit" loading="lazy"></div><figcaption><b>4. Share, edit or sell</b><span>Or try the whole outfit on</span></figcaption></figure>
         </div>
-        <div class="newphone fbphones one"><figure><div class="frame"><img src="images/outfit-options.jpg" alt="An outfit page in ModTok with Try on the whole outfit, Share Outfit, Sell Outfit and Edit Outfit buttons" loading="lazy"></div><p>Try it on, share it or sell it</p></figure></div>
       </div>
       <div class="feedblock" id="feed">
         <div class="fbtext">
