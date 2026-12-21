@@ -236,6 +236,20 @@ tr.us .y::before{background:var(--rose)}
 .smsteps b{display:block;font-weight:900}.smsteps span{color:var(--muted);font-size:.95rem}
 .brands{background:var(--paper);scroll-margin-top:70px}
 .fbphones.one{grid-template-columns:1fr;max-width:280px;margin-inline:auto}
+.sharesec{background:var(--ink);color:var(--paper);scroll-margin-top:70px}
+.sharesec h2{color:var(--pink)}
+.sharesec .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.sharesec .head p{color:#B9B0A8;max-width:44ch}
+.sharerow{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.sharerow span{border:1.5px solid #4a4542;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem}
+.sharerow span.mt{border-color:var(--pink);color:var(--pink)}
+.sharesteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:40px}
+.sharesteps figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.sharesteps .frame img,#categories .frame img{aspect-ratio:588/1170!important;object-fit:cover;object-position:top}
+.sharesteps figcaption{text-align:center}.sharesteps figcaption b{display:block;font-weight:900;font-size:1.1rem}.sharesteps figcaption span{color:#B9B0A8;font-size:.92rem}
+.sharesec .tnote{color:#B9B0A8}.sharesec .tnote strong{color:var(--paper)}
+@media (max-width:860px){.sharesteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sharesteps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.sharesteps figure{flex:0 0 68%;scroll-snap-align:start}}
 .who-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(24px,4vw,56px);align-items:center;margin-top:10px}
 .who-pick ol{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
 .who-pick li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
@@ -285,6 +299,7 @@ footer img{height:20px;width:auto}
       <a href="#tryon">Try it on</a>
       <a href="#styleme">Style me</a>
       <a href="#feed">Feed</a>
+      <a href="#share-looks">Share</a>
       <a href="#live">Live shows</a>
       <a href="#brands">Brands</a>
       <a href="#plans">Stylists</a>
@@ -369,7 +384,7 @@ footer img{height:20px;width:auto}
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="eyebrow">What's new in ModTok 1.1</p>
+          <p class="eyebrow">What's new in ModTok</p>
           <h2 style="margin-top:10px">Try it on. Sell the look.</h2>
         </div>
         <p>The biggest update yet. Free for everyone: just update ModTok from the App Store.</p>
@@ -389,7 +404,7 @@ footer img{height:20px;width:auto}
       <div class="feedblock styleme" id="styleme">
         <div class="fbtext">
           <h3 class="tryh">Style me: your AI stylist</h3>
-          <p class="tryp">Nothing to wear? Tap Style me, pick the occasion and the weather, and add a wish like "wear my red bag". ModTok puts together 3 outfits from your own closet.</p>
+          <p class="tryp">Nothing to wear? Tap Style me, pick the occasion and the weather, and add a wish like "wear my red bag". Your AI stylist puts together 3 outfits from your own closet.</p>
           <ol class="smsteps">
             <li><b>Wear it</b><span>Send any look to the Style screen.</span></li>
             <li><b>Try it on</b><span>See the whole outfit on your own photo.</span></li>
@@ -398,7 +413,7 @@ footer img{height:20px;width:auto}
           </ol>
           <p class="tryp" style="margin-top:16px">Want a real person? Stylists on ModTok can style your closet for you.</p>
         </div>
-        <div class="newphone fbphones"><figure><div class="frame"><img src="images/styleme-ask.jpg" alt="Style me screen: choose Date night, Mild weather, and wear my red bag" loading="lazy"></div><p>Tell it where you're going</p></figure><figure><div class="frame"><img src="images/styleme-looks.jpg" alt="Style me results: outfits from your closet with Wear this, Try it on and Save" loading="lazy"></div><p>Get outfits from your closet</p></figure></div>
+        <div class="newphone fbphones"><figure><div class="frame"><img src="images/v13-sm-form.jpg" alt="Style me screen in ModTok: choose Work and Mild weather" loading="lazy" style="aspect-ratio:auto"></div><p>Tell it where you're going</p></figure><figure><div class="frame"><img src="images/v13-sm-res.jpg" alt="Style me results: Brocade Boardroom Power and Zebra Desk Diva outfits from your closet, with Wear this, Try it on and Save" loading="lazy" style="aspect-ratio:auto"></div><p>Get outfits from your closet</p></figure></div>
       </div>
       <div class="newgrid">
         <div class="feats">
@@ -412,6 +427,19 @@ footer img{height:20px;width:auto}
           <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></div><h3>Apple Pay</h3><p>Check out in one tap with Apple Pay, or pay by card.</p></div>
           <div class="f" style="grid-column:1/-1;background:#F3D9D6;border-color:#EBC7C2"><div class="ic" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>No seller fees.</h3><p>Sellers keep 100% of their price. Buyers pay a small Buyer Protection fee ($0.70 + 5% of the item price), and get a full refund if something goes wrong.</p></div>
         </div>
+      </div>
+      <div class="feedblock styleme" id="categories">
+        <div class="fbtext">
+          <h3 class="tryh">Your categories, your way</h3>
+          <p class="tryp">ModTok fits every closet. Tap Edit categories on the Sort tab.</p>
+          <ol class="smsteps">
+            <li><b>Womenswear or Menswear</b><span>One tap sets the right categories, or Show all.</span></li>
+            <li><b>Turn off what you don't wear</b><span>It disappears from your Sort tab and from the list when you add a piece.</span></li>
+            <li><b>Add your own</b><span>Ties, hats, swimwear, scarves: type it and tap Add.</span></li>
+            <li><b>Swipe through pieces</b><span>Swipe left or right on Sort cards and Style slots to see every piece.</span></li>
+          </ol>
+        </div>
+        <div class="newphone fbphones"><figure><div class="frame"><img src="images/v13-cat-edit.jpg" alt="Edit categories in ModTok: Womenswear, Menswear, Show all, and switches for each category" loading="lazy" style="aspect-ratio:auto"></div><p>Pick your set</p></figure><figure><div class="frame"><img src="images/v13-cat-new.jpg" alt="ModTok Sort tab with a new Browse your scarves category" loading="lazy" style="aspect-ratio:auto"></div><p>Your new category is ready</p></figure></div>
       </div>
       <div class="feedblock styleme" id="outfit">
         <div class="fbtext">
@@ -441,6 +469,28 @@ footer img{height:20px;width:auto}
         </div>
         <div class="newphone fbphones"><figure><div class="frame"><img src="images/screen-photo.jpg" alt="ModTok Feed: a photo post of a printed dress, with a like and a caption" style="aspect-ratio:auto"></div><p>Share a photo of your look</p></figure><figure><div class="frame"><img src="images/screen-mosaic.jpg" alt="ModTok Feed: an outfit posted as a mosaic of a coat, dress, boots and bag" style="aspect-ratio:auto"></div><p>Or post an outfit from your closet</p></figure></div>
       </div>
+    </div>
+  </section>
+
+  <section class="sharesec" id="share-looks">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">New in ModTok 1.3</p>
+          <h2 style="margin-top:10px">Share your looks anywhere</h2>
+        </div>
+        <p>Tap Share on any outfit. ModTok turns it into a ready-made picture of you and every piece, with a modtokapp.com link so friends can find it.</p>
+      </div>
+      <div class="sharerow" aria-label="Share options">
+        <span>Instagram Story</span><span>Instagram Direct</span><span>WhatsApp</span><span>Messages</span><span>Messenger</span><span>Copy link</span><span>More apps</span><span class="mt">Post to my ModTok Feed</span><span class="mt">Post to my ModTok Story</span>
+      </div>
+      <div class="sharesteps">
+        <figure><div class="frame"><img src="images/v13-sh-saved.jpg" alt="Saved outfits in ModTok, each with a Share button" loading="lazy" style="aspect-ratio:auto"></div><figcaption><b>1. Tap Share</b><span>On any saved outfit</span></figcaption></figure>
+        <figure><div class="frame"><img src="images/v13-sh-sheet.jpg" alt="ModTok share bar: Instagram Direct, Instagram Story, WhatsApp, Messages, and post to your ModTok Feed or Story" loading="lazy" style="aspect-ratio:auto"></div><figcaption><b>2. Pick where</b><span>Instagram, WhatsApp, Messages, your Feed…</span></figcaption></figure>
+        <figure><div class="frame"><img src="images/v13-sh-ig.jpg" alt="Share to Instagram screen with Story or Post and the outfit picture" loading="lazy" style="aspect-ratio:auto"></div><figcaption><b>3. Story or Post</b><span>Your look and every piece, in one picture</span></figcaption></figure>
+        <figure><div class="frame"><img src="images/v13-sh-posted.jpg" alt="The outfit posted as an Instagram story with a modtokapp.com link" loading="lazy" style="aspect-ratio:auto"></div><figcaption><b>4. It's on your story</b><span>With a link to ModTok</span></figcaption></figure>
+      </div>
+      <p class="tnote">Plus: in your Photos app, tap Share › <strong>Add to ModTok</strong> to put any photo straight into your closet.</p>
     </div>
   </section>
 
@@ -475,7 +525,7 @@ footer img{height:20px;width:auto}
     <div class="wrap feedblock" style="margin-top:0;padding-top:0;border-top:0">
       <div class="fbtext">
         <p class="eyebrow">For brands</p>
-        <h2 style="margin-top:10px">This is how you build a collection<span class="soon">Coming soon</span></h2>
+        <h2 style="margin-top:10px">This is how you build a collection</h2>
         <p class="tryp" style="font-size:1.05rem">Put your collection where shoppers style their outfits. Upload it, sell every size, and tag every print so shoppers find it.</p>
         <ol class="smsteps">
           <li><b>Add your collection</b><span>Upload up to 30 photos at a time. ModTok cleans up the backgrounds.</span></li>
@@ -500,7 +550,7 @@ footer img{height:20px;width:auto}
             <li><b>For myself</b><span>Organize your closet, style your outfits, buy and sell.</span></li>
             <li><b>I'm a stylist</b><span>Set up and style your clients' closets, and get paid for it.</span></li>
             <li><b>I'm an influencer</b><span>Share your looks and let your followers shop them.</span></li>
-            <li><b>I'm a brand</b><span>Upload your collection and sell new pieces in every size. Coming in the next update.</span></li>
+            <li><b>I'm a brand</b><span>Upload your collection and sell new pieces in every size.</span></li>
           </ol>
         </div>
         <div class="frame"><img src="images/screen-signup.jpg" alt="ModTok sign-up screen: Who are you using ModTok for? For myself, I'm a stylist, or I'm an influencer" loading="lazy"></div>
@@ -541,7 +591,6 @@ footer img{height:20px;width:auto}
         <div class="plan wh">
           <span class="who">For brands</span>
           <h3>Brand</h3>
-          <span class="soon">Coming soon</span>
           <p>Put your collection where shoppers style their outfits.</p>
           <ul>
             <li>Upload your whole collection, up to 30 photos at a time</li>
@@ -552,7 +601,7 @@ footer img{height:20px;width:auto}
           </ul>
         </div>
       </div>
-      <p class="foot">Stylist and Influencer modes are in ModTok now: choose one when you sign up. Brand mode comes in the next update. Brands, questions? Write to <a href="mailto:info@modtokapp.com?subject=ModTok%20plans">info@modtokapp.com</a>.</p>
+      <p class="foot">Stylist, Influencer and Brand modes are in ModTok now: choose one when you sign up. Brands, questions? Write to <a href="mailto:info@modtokapp.com?subject=ModTok%20plans">info@modtokapp.com</a>.</p>
     </div>
   </section>
 
