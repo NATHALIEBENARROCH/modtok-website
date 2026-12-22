@@ -1,6 +1,8 @@
 # Where the Mod Mystery pictures come from
 
-The pieces worn by today's stars are ModTok's own illustrations. They don't use or copy any photo.
+The pieces for today's stars are similar pieces made on a computer (3D) by ModTok. They are not photos of the original clothes and don't use or copy any photo.
+
+The one exception is the shoulder armour shown for Zendaya: Pair of Tournament Pauldrons, Lorenz Helmschmied, The Metropolitan Museum of Art, CC0, <https://commons.wikimedia.org/?curid=58743407> (cropped, edges extended).
 
 The history pictures are marked public domain or CC0 on Wikimedia Commons (checked Dec 22, 2026). The close-ups are cut from the same picture.
 

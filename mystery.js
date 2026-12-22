@@ -33,7 +33,7 @@
       won: '✅ You guessed it!', lost: 'Your guess: {a}', percent: '{n}% guessed right', source: 'Learn more', real: 'See the real look',
       rate: 'Rate this outfit', average: 'Average {a} out of 5', star1: '{n} star', stars: '{n} stars',
       share: 'Share', picture: 'Picture for Instagram', copied: 'Copied!', shareGuess: '🤫 I made my guess. The answer comes tomorrow. What’s yours?',
-      shareWon: '✅ I guessed it!', shareLost: '❌ I got it wrong. Would you have known?', myRating: 'My rating', tomorrow: 'Answer tomorrow', every: 'A new mystery every day',
+      shareWon: '✅ I guessed it!', shareLost: '❌ I got it wrong. Would you have known?', myRating: 'My rating', tomorrow: 'Answer tomorrow', similar: 'Similar pieces, not the originals', every: 'A new mystery every day',
       soon: 'The first mystery is coming soon.', error: 'The mystery could not load. Please check your connection and try again.', retry: 'Try again', failed: 'That was not saved. Please try again.',
       mailTitle: 'Get it every morning', mailText: 'We’ll email you the new mystery and the last answer. Free, no account needed.', email: 'Email address',
       agree: 'Yes, email me the daily ' + GAME + ' from ModTok (Modtok Technologies Inc.). I can unsubscribe at any time.',
@@ -54,7 +54,7 @@
       won: '✅ Vous avez trouvé !', lost: 'Votre réponse : {a}', percent: '{n} % ont trouvé', source: 'En savoir plus', real: 'Voir la vraie tenue',
       rate: 'Notez cette tenue', average: 'Moyenne : {a} sur 5', star1: '{n} étoile', stars: '{n} étoiles',
       share: 'Partager', picture: 'Image pour Instagram', copied: 'Copié !', shareGuess: '🤫 J’ai donné ma réponse. La solution arrive demain. Et la vôtre ?',
-      shareWon: '✅ J’ai trouvé !', shareLost: '❌ Raté ! Et vous, auriez-vous trouvé ?', myRating: 'Ma note', tomorrow: 'Réponse demain', every: 'Un nouveau mystère chaque jour',
+      shareWon: '✅ J’ai trouvé !', shareLost: '❌ Raté ! Et vous, auriez-vous trouvé ?', myRating: 'Ma note', tomorrow: 'Réponse demain', similar: 'Pièces similaires, pas les originales', every: 'Un nouveau mystère chaque jour',
       soon: 'Le premier mystère arrive bientôt.', error: 'Impossible de charger le mystère. Vérifiez votre connexion et réessayez.', retry: 'Réessayer', failed: 'Rien n’a été enregistré. Réessayez.',
       mailTitle: 'Recevez-le chaque matin', mailText: 'Nous vous enverrons le nouveau mystère et la dernière réponse. Gratuit, sans compte.', email: 'Adresse courriel',
       agree: 'Oui, envoyez-moi chaque jour ' + GAME + ' de ModTok (Modtok Technologies Inc.) par courriel. Je peux me désabonner à tout moment.',
@@ -193,13 +193,22 @@
         var w = last ? width : (width - gap * (columns - 1)) / columns, h = (height - gap * (rows - 1)) / rows;
         var x = left + (i % columns) * (w + gap), y = top + Math.floor(i / columns) * (h + gap);
         if (last) x = left;
+        if (look.art) {
+          // Studio pictures are all 4:5, so they sit side by side with no empty strips.
+          w = Math.min((width - gap * (columns - 1)) / columns, h * 0.8);
+          var tall = w / 0.8, across = last ? 1 : columns;
+          x = 540 - (w * across + gap * (across - 1)) / 2 + (last ? 0 : i % columns) * (w + gap);
+          y = top + (height - tall * rows - gap * (rows - 1)) / 2 + Math.floor(i / columns) * (tall + gap); h = tall;
+        }
         // Photos of single pieces are shown whole; close-ups fill their space.
         var fill = look.detail ? Math.max(w / image.width, h / image.height) : Math.min(w / image.width, h / image.height);
         c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = look.art ? '#EFE7E0' : '#fff'; c.fillRect(x, y, w, h);
         c.drawImage(image, x + (w - image.width * fill) / 2, y + (h - image.height * fill) / 2, image.width * fill, image.height * fill);
         c.restore();
       });
-      c.textAlign = 'center'; c.fillStyle = '#1A1A1A';
+      c.textAlign = 'center';
+      if (look.art) { c.fillStyle = '#6A615B'; c.font = '500 28px "Archivo","Helvetica Neue",Arial,sans-serif'; c.fillText(t('similar'), 540, 1358); }
+      c.fillStyle = '#1A1A1A';
       var family = '"Archivo","Helvetica Neue",Arial,sans-serif';
       c.font = '800 66px ' + family; c.fillText(GAME + ' #' + look.look_number, 540, 1430);
       c.font = '600 46px ' + family; c.fillText(t(look.kind === 'when' ? 'when' : 'who'), 540, 1500);
@@ -358,7 +367,7 @@
         looks = (rows || []).map(function (look) {
           // The history mysteries are close-ups of one picture; others are photos of whole pieces.
           look.detail = look.image_urls.every(function (url) { return /\/images\/mystery\/[^/]+$/.test(url); }); // close-ups of a painting
-          look.art = look.image_urls.every(function (url) { return /\/images\/mystery\/art\//.test(url); }); // ModTok's own drawings
+          look.art = look.image_urls.every(function (url) { return /\/images\/mystery\/art\//.test(url); }); // studio pictures of similar pieces
           return look;
         });
         state = 'ready';

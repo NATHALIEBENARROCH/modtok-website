@@ -2,10 +2,10 @@
  {
   "kind": "who",
   "image_urls": [
-   "/images/mystery/art/e612f24f936ad1.jpg",
-   "/images/mystery/art/d2898c0f1c815a.jpg"
+   "/images/mystery/art/adab1821324f4d.jpg",
+   "/images/mystery/art/72899902cd2bdf.jpg"
   ],
-  "clue": "The first look of a very, very long concert.",
+  "clue": "The first look of a very, very long concert. (Similar pieces, not the originals.)",
   "choices": [
    "Taylor Swift",
    "Beyoncé",
@@ -24,7 +24,7 @@
     "Katy Perry",
     "Dua Lipa"
    ],
-   "clue": "La première tenue d’un très, très long concert."
+   "clue": "La première tenue d’un très, très long concert. (Pièces similaires, pas les originales.)"
   },
   "id": "a",
   "look_number": 2,
@@ -40,11 +40,11 @@
  {
   "kind": "who",
   "image_urls": [
-   "/images/mystery/art/4f241ba9bfd532.jpg",
-   "/images/mystery/art/41541fd04fa5ad.jpg",
-   "/images/mystery/art/28494bb0f39bca.jpg"
+   "/images/mystery/art/006a4b2cd341e9.jpg",
+   "/images/mystery/art/26c97f7717e0b4.jpg",
+   "/images/mystery/art/3e12f9b27e9100.jpg"
   ],
-  "clue": "Venice, September 2022. The surprise was at the back.",
+  "clue": "Venice, September 2022. The surprise was at the back. (Similar pieces, not the originals.)",
   "choices": [
    "Harry Styles",
    "Jared Leto",
@@ -55,7 +55,7 @@
   "reveal_text": "He wore this custom red Haider Ackermann look, open all the way down the back, to the premiere of Bones and All at the Venice Film Festival on September 2, 2022. He finished it with black heeled boots.",
   "reveal_link": "https://www.yahoo.com/lifestyle/timoth-e-chalamet-matches-red-193621247.html",
   "reveal_image_url": null,
-  "credit": "Illustrations by ModTok. Timothée Chalamet is not affiliated with ModTok.",
+  "credit": "Similar pieces, made on a computer by ModTok, not the original clothes. Timothée Chalamet is not affiliated with ModTok.",
   "fr": {
    "choices": [
     "Harry Styles",
@@ -63,8 +63,8 @@
     "Timothée Chalamet",
     "Billy Porter"
    ],
-   "clue": "Venise, septembre 2022. La surprise était dans le dos.",
-   "text": "Il portait cette tenue rouge sur mesure de Haider Ackermann, entièrement ouverte dans le dos, à la première de Bones and All à la Mostra de Venise, le 2 septembre 2022, avec des bottes noires à talon. Illustrations de ModTok, sans lien avec la star."
+   "clue": "Venise, septembre 2022. La surprise était dans le dos. (Pièces similaires, pas les originales.)",
+   "text": "Il portait cette tenue rouge sur mesure de Haider Ackermann, entièrement ouverte dans le dos, à la première de Bones and All à la Mostra de Venise, le 2 septembre 2022, avec des bottes noires à talon. Images de pièces similaires créées par ordinateur par ModTok, sans lien avec la star."
   },
   "id": "b",
   "look_number": 1,
