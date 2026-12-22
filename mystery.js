@@ -30,7 +30,7 @@
       wore: '{a} wore it!', from: 'It’s from {a}!', answer: 'THE ANSWER', clue: 'Clue:',
       pick: 'Pick an answer', lock: 'Lock in my guess', oneGuess: 'You get one guess. The answer comes tomorrow.',
       guessed: 'Your guess is in. Come back tomorrow for the answer!', count1: '{n} guess so far.', count: '{n} guesses so far.',
-      won: '✅ You guessed it!', lost: 'Your guess: {a}', percent: '{n}% guessed right', source: 'Learn more',
+      won: '✅ You guessed it!', lost: 'Your guess: {a}', percent: '{n}% guessed right', source: 'Learn more', real: 'See the real look',
       rate: 'Rate this outfit', average: 'Average {a} out of 5', star1: '{n} star', stars: '{n} stars',
       share: 'Share', picture: 'Picture for Instagram', copied: 'Copied!', shareGuess: '🤫 I made my guess. The answer comes tomorrow. What’s yours?',
       shareWon: '✅ I guessed it!', shareLost: '❌ I got it wrong. Would you have known?', myRating: 'My rating', tomorrow: 'Answer tomorrow', every: 'A new mystery every day',
@@ -51,7 +51,7 @@
       wore: 'C’était {a} !', from: 'Époque : {a} !', answer: 'LA RÉPONSE', clue: 'Indice :',
       pick: 'Choisissez une réponse', lock: 'Valider ma réponse', oneGuess: 'Vous avez un seul essai. La réponse arrive demain.',
       guessed: 'Votre réponse est enregistrée. Revenez demain pour la solution !', count1: '{n} réponse pour l’instant.', count: '{n} réponses pour l’instant.',
-      won: '✅ Vous avez trouvé !', lost: 'Votre réponse : {a}', percent: '{n} % ont trouvé', source: 'En savoir plus',
+      won: '✅ Vous avez trouvé !', lost: 'Votre réponse : {a}', percent: '{n} % ont trouvé', source: 'En savoir plus', real: 'Voir la vraie tenue',
       rate: 'Notez cette tenue', average: 'Moyenne : {a} sur 5', star1: '{n} étoile', stars: '{n} étoiles',
       share: 'Partager', picture: 'Image pour Instagram', copied: 'Copié !', shareGuess: '🤫 J’ai donné ma réponse. La solution arrive demain. Et la vôtre ?',
       shareWon: '✅ J’ai trouvé !', shareLost: '❌ Raté ! Et vous, auriez-vous trouvé ?', myRating: 'Ma note', tomorrow: 'Réponse demain', every: 'Un nouveau mystère chaque jour',
@@ -195,7 +195,7 @@
         if (last) x = left;
         // Photos of single pieces are shown whole; close-ups fill their space.
         var fill = look.detail ? Math.max(w / image.width, h / image.height) : Math.min(w / image.width, h / image.height);
-        c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = '#fff'; c.fillRect(x, y, w, h);
+        c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = look.art ? '#EFE7E0' : '#fff'; c.fillRect(x, y, w, h);
         c.drawImage(image, x + (w - image.width * fill) / 2, y + (h - image.height * fill) / 2, image.width * fill, image.height * fill);
         c.restore();
       });
@@ -232,7 +232,7 @@
   }
   function pictures(look) {
     var n = look.image_urls.length;
-    return el('div', { class: 'pics ' + (n > 4 ? 'many' : 'n' + n) + (look.detail ? '' : ' contain') }, look.image_urls.map(function (url, i) {
+    return el('div', { class: 'pics ' + (n > 4 ? 'many' : 'n' + n) + (look.detail ? '' : ' contain') + (look.art ? ' art' : '') }, look.image_urls.map(function (url, i) {
       return el('img', { src: url, alt: t('clue').replace(/\s*:$/, '') + ' ' + (i + 1) });
     }));
   }
@@ -252,7 +252,7 @@
       if (look.guess_count) body.push(el('p', { class: 'muted', text: t('percent', { n: Math.round((look.correct_count || 0) / look.guess_count * 100) }) }));
       if (w.story) body.push(el('p', { text: w.story }));
       if (look.credit) body.push(el('p', { class: 'credit', text: look.credit }));
-      if (isLink(look.reveal_link)) body.push(el('p', {}, [el('a', { href: look.reveal_link, target: '_blank', rel: 'noopener', text: t('source') })]));
+      if (isLink(look.reveal_link)) body.push(el('p', {}, [el('a', { href: look.reveal_link, target: '_blank', rel: 'noopener', text: t(look.reveal_image_url ? 'source' : 'real') })]));
     }
     if (look.problem) body.push(el('p', { class: 'msg bad', role: 'alert', text: t('failed') }));
     var stars = el('div', { class: 'stars' }, [1, 2, 3, 4, 5].map(function (n) {
@@ -357,7 +357,8 @@
       .then(function (rows) {
         looks = (rows || []).map(function (look) {
           // The history mysteries are close-ups of one picture; others are photos of whole pieces.
-          look.detail = look.image_urls.every(function (url) { return /\/images\/mystery\//.test(url); });
+          look.detail = look.image_urls.every(function (url) { return /\/images\/mystery\/[^/]+$/.test(url); }); // close-ups of a painting
+          look.art = look.image_urls.every(function (url) { return /\/images\/mystery\/art\//.test(url); }); // ModTok's own drawings
           return look;
         });
         state = 'ready';

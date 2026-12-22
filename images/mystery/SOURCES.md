@@ -1,6 +1,8 @@
 # Where the Mod Mystery pictures come from
 
-All are marked public domain or CC0 on Wikimedia Commons (checked Dec 22, 2026). The close-ups are cut from the same picture.
+The pieces worn by today's stars are ModTok's own illustrations. They don't use or copy any photo.
+
+The history pictures are marked public domain or CC0 on Wikimedia Commons (checked Dec 22, 2026). The close-ups are cut from the same picture.
 
 | Answer | Picture | Source |
 |---|---|---|

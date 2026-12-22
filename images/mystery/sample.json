@@ -2,16 +2,15 @@
  {
   "kind": "who",
   "image_urls": [
-   "/images/mystery/91066e326245eb.jpg",
-   "/images/mystery/42fe41a6c5e663.jpg",
-   "/images/mystery/e847b16a0e1249.jpg"
+   "/images/mystery/art/e612f24f936ad1.jpg",
+   "/images/mystery/art/d2898c0f1c815a.jpg"
   ],
-  "clue": "Look at the heels.",
+  "clue": "The first look of a very, very long concert.",
   "choices": [
-   "Peter the Great",
-   "Louis XIV",
-   "Johann Sebastian Bach",
-   "Charles II of England"
+   "Taylor Swift",
+   "Beyoncé",
+   "Katy Perry",
+   "Dua Lipa"
   ],
   "answer_index": null,
   "reveal_text": null,
@@ -20,12 +19,12 @@
   "credit": null,
   "fr": {
    "choices": [
-    "Pierre le Grand",
-    "Louis XIV",
-    "Jean-Sébastien Bach",
-    "Charles II d’Angleterre"
+    "Taylor Swift",
+    "Beyoncé",
+    "Katy Perry",
+    "Dua Lipa"
    ],
-   "clue": "Regardez les talons."
+   "clue": "La première tenue d’un très, très long concert."
   },
   "id": "a",
   "look_number": 2,
@@ -41,31 +40,31 @@
  {
   "kind": "who",
   "image_urls": [
-   "/images/mystery/0a31331db5c6c3.jpg",
-   "/images/mystery/7cd10040b0e262.jpg",
-   "/images/mystery/cd502643d1bda9.jpg"
+   "/images/mystery/art/4f241ba9bfd532.jpg",
+   "/images/mystery/art/41541fd04fa5ad.jpg",
+   "/images/mystery/art/28494bb0f39bca.jpg"
   ],
-  "clue": "Slashed sleeves, a jewelled doublet and very wide shoulders.",
+  "clue": "Venice, September 2022. The surprise was at the back.",
   "choices": [
-   "Francis I of France",
-   "William Shakespeare",
-   "Henry VIII",
-   "Ivan the Terrible"
+   "Harry Styles",
+   "Jared Leto",
+   "Timothée Chalamet",
+   "Billy Porter"
   ],
   "answer_index": 2,
-  "reveal_text": "King of England from 1509 to 1547, he dressed to look as wide and powerful as possible. The cuts in the sleeves, called slashing, let the white shirt puff through.",
-  "reveal_link": "https://en.wikipedia.org/wiki/Portrait_of_Henry_VIII",
-  "reveal_image_url": "/images/mystery/6d5d840c29b7f5.jpg",
-  "credit": "Workshop of Hans Holbein the Younger, about 1540–47. Public domain.",
+  "reveal_text": "He wore this custom red Haider Ackermann look, open all the way down the back, to the premiere of Bones and All at the Venice Film Festival on September 2, 2022. He finished it with black heeled boots.",
+  "reveal_link": "https://www.yahoo.com/lifestyle/timoth-e-chalamet-matches-red-193621247.html",
+  "reveal_image_url": null,
+  "credit": "Illustrations by ModTok. Timothée Chalamet is not affiliated with ModTok.",
   "fr": {
    "choices": [
-    "François Ier",
-    "William Shakespeare",
-    "Henri VIII",
-    "Ivan le Terrible"
+    "Harry Styles",
+    "Jared Leto",
+    "Timothée Chalamet",
+    "Billy Porter"
    ],
-   "clue": "Manches à crevés, pourpoint couvert de bijoux et épaules très larges.",
-   "text": "Roi d’Angleterre de 1509 à 1547, il s’habillait pour paraître le plus large et le plus puissant possible. Les fentes des manches, les crevés, laissaient bouffer la chemise blanche."
+   "clue": "Venise, septembre 2022. La surprise était dans le dos.",
+   "text": "Il portait cette tenue rouge sur mesure de Haider Ackermann, entièrement ouverte dans le dos, à la première de Bones and All à la Mostra de Venise, le 2 septembre 2022, avec des bottes noires à talon. Illustrations de ModTok, sans lien avec la star."
   },
   "id": "b",
   "look_number": 1,
