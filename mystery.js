@@ -7,6 +7,8 @@
   var KEY = 'sb_publishable_M0QJjItq0AFbtjQaKPSdVw_VNpO0BoP'; // public key, the same one as in the app
   var PAGE = 'https://modtokapp.com/mystery';
   var APP_STORE = 'https://apps.apple.com/app/modtok/id6809963686';
+  // Canada's anti-spam law asks for the sender's name and mailing address where people sign up.
+  var COMPANY = 'Modtok Technologies Inc., 150 Elgin St, 8th Floor, c/o Taisei IP, Ottawa ON K2P 1L4';
   // On a preview (never on modtokapp.com) the page plays with examples and saves or sends nothing.
   var SAMPLE = !/(^|\.)modtokapp\.com$/.test(location.hostname);
 
@@ -308,7 +310,8 @@
     form.style.display = 'grid'; form.style.gap = '12px';
     [el('label', { class: 'field' }, [el('span', { text: t('email') }), input]),
       el('label', { class: 'agree' }, [tick, el('span', { text: t('agree') })]), button, message,
-      el('p', { class: 'credit' }, [el('a', { href: '/privacy.html', text: t('privacy') }), document.createTextNode(' · info@modtokapp.com')])
+      el('p', { class: 'credit' }, [el('a', { href: '/privacy.html', text: t('privacy') }), document.createTextNode(' · info@modtokapp.com')]),
+      el('p', { class: 'credit', text: COMPANY })
     ].forEach(function (node) { form.appendChild(node); });
     box.appendChild(el('h2', { text: t('mailTitle') })); box.appendChild(el('p', { class: 'muted', text: t('mailText') })); box.appendChild(form);
   }
