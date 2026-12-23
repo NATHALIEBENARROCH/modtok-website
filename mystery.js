@@ -193,8 +193,8 @@
         var w = last ? width : (width - gap * (columns - 1)) / columns, h = (height - gap * (rows - 1)) / rows;
         var x = left + (i % columns) * (w + gap), y = top + Math.floor(i / columns) * (h + gap);
         if (last) x = left;
-        // Photos of single pieces are shown whole; close-ups fill their space.
-        var fill = look.detail ? Math.max(w / image.width, h / image.height) : Math.min(w / image.width, h / image.height);
+        // Every picture is shown whole.
+        var fill = Math.min(w / image.width, h / image.height);
         c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = look.art ? '#F5F0EB' : '#fff'; c.fillRect(x, y, w, h);
         c.drawImage(image, x + (w - image.width * fill) / 2, y + (h - image.height * fill) / 2, image.width * fill, image.height * fill);
         c.restore();
@@ -233,7 +233,7 @@
   }
   function pictures(look) {
     var n = look.image_urls.length;
-    return el('div', { class: 'pics ' + (n > 4 ? 'many' : 'n' + n) + (look.detail ? '' : ' contain') + (look.art ? ' art' : '') }, look.image_urls.map(function (url, i) {
+    return el('div', { class: 'pics ' + (n > 4 ? 'many' : 'n' + n) + ' contain' + (look.art ? ' art' : '') }, look.image_urls.map(function (url, i) {
       return el('img', { src: url, alt: t('clue').replace(/\s*:$/, '') + ' ' + (i + 1) });
     }));
   }
@@ -253,7 +253,7 @@
       if (look.guess_count) body.push(el('p', { class: 'muted', text: t('percent', { n: Math.round((look.correct_count || 0) / look.guess_count * 100) }) }));
       if (w.story) body.push(el('p', { text: w.story }));
       if (look.credit) body.push(el('p', { class: 'credit', text: look.credit }));
-      if (isLink(look.reveal_link)) body.push(el('p', {}, [el('a', { href: look.reveal_link, target: '_blank', rel: 'noopener', text: t(look.reveal_image_url && !look.art ? 'source' : 'real') })]));
+      if (isLink(look.reveal_link)) body.push(el('p', {}, [el('a', { href: look.reveal_link, target: '_blank', rel: 'noopener', text: t(look.reveal_image_url && !look.star ? 'source' : 'real') })]));
     }
     if (look.problem) body.push(el('p', { class: 'msg bad', role: 'alert', text: t('failed') }));
     var stars = el('div', { class: 'stars' }, [1, 2, 3, 4, 5].map(function (n) {
@@ -274,7 +274,7 @@
         ]),
         run > 1 ? el('span', { class: 'streak', text: '🔥 ' + run }) : null
       ]),
-      // A star: their photo on the left, the pieces stacked on the right, like in the app.
+      // Our own mysteries: the person on the left, the pieces stacked on the right, like in the app.
       look.revealed && look.reveal_image_url && look.art ? el('div', { class: 'pair' }, [
         el('img', { src: look.reveal_image_url, alt: w.answer }),
         el('div', {}, look.image_urls.map(function (url) { return el('img', { src: url, alt: '' }); }))
@@ -361,9 +361,9 @@
     (SAMPLE ? fetch('/images/mystery/sample.json').then(function (r) { return r.json(); }) : rpc('get_mystery_web', { player: player, max_results: 2 }))
       .then(function (rows) {
         looks = (rows || []).map(function (look) {
-          // The history mysteries are close-ups of one picture; others are photos of whole pieces.
-          look.detail = look.image_urls.every(function (url) { return /\/images\/mystery\/[^/]+$/.test(url); }); // close-ups of a painting
-          look.art = look.image_urls.every(function (url) { return /\/images\/mystery\/art\//.test(url); }); // one studio picture with every piece
+          // Our own mysteries have one picture with every piece: art/ for today's stars, past/ for history.
+          look.star = look.image_urls.every(function (url) { return /\/images\/mystery\/art\//.test(url); });
+          look.art = look.star || look.image_urls.every(function (url) { return /\/images\/mystery\/past\//.test(url); });
           return look;
         });
         state = 'ready';
