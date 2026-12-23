@@ -25,6 +25,10 @@
    ],
    "clue": "La première tenue d’un très, très long concert. (Pièces similaires, pas les originales.)"
   },
+  "stack": [
+   "/images/mystery/art/e31e01126cd91d.jpg",
+   "/images/mystery/art/f7056d5252f824.jpg"
+  ],
   "id": "a",
   "look_number": 2,
   "play_date": "2026-12-22",
@@ -39,7 +43,9 @@
  {
   "kind": "who",
   "image_urls": [
-   "/images/mystery/art/27b9e099611044.jpg"
+   "/images/mystery/art/4503bf85066955.jpg",
+   "/images/mystery/art/dab6c20ec94266.jpg",
+   "/images/mystery/art/98edb4eda5db9f.jpg"
   ],
   "clue": "Venice, September 2022. The surprise was at the back. (Similar pieces, not the originals.)",
   "choices": [
@@ -51,8 +57,8 @@
   "answer_index": 2,
   "reveal_text": "He wore this custom red Haider Ackermann look, open all the way down the back, to the premiere of Bones and All at the Venice Film Festival on September 2, 2022. He finished it with black heeled boots.",
   "reveal_link": "https://www.yahoo.com/lifestyle/timoth-e-chalamet-matches-red-193621247.html",
-  "reveal_image_url": null,
-  "credit": "Similar pieces, made on a computer by ModTok, not the original clothes. Timothée Chalamet is not affiliated with ModTok.",
+  "reveal_image_url": "/images/mystery/stars/7a966966e75ac3.jpg",
+  "credit": "Photo: Amy Martin Photography, CC BY 4.0, cropped. Taken in London in January 2025, not in this outfit. Similar pieces, made on a computer by ModTok, not the original clothes. Timothée Chalamet is not affiliated with ModTok.",
   "fr": {
    "choices": [
     "Harry Styles",
@@ -63,6 +69,11 @@
    "clue": "Venise, septembre 2022. La surprise était dans le dos. (Pièces similaires, pas les originales.)",
    "text": "Il portait cette tenue rouge sur mesure de Haider Ackermann, entièrement ouverte dans le dos, à la première de Bones and All à la Mostra de Venise, le 2 septembre 2022, avec des bottes noires à talon. Images de pièces similaires créées par ordinateur par ModTok, sans lien avec la star."
   },
+  "stack": [
+   "/images/mystery/art/4503bf85066955.jpg",
+   "/images/mystery/art/dab6c20ec94266.jpg",
+   "/images/mystery/art/98edb4eda5db9f.jpg"
+  ],
   "id": "b",
   "look_number": 1,
   "play_date": "2026-12-21",

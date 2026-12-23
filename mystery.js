@@ -253,7 +253,7 @@
       if (look.guess_count) body.push(el('p', { class: 'muted', text: t('percent', { n: Math.round((look.correct_count || 0) / look.guess_count * 100) }) }));
       if (w.story) body.push(el('p', { text: w.story }));
       if (look.credit) body.push(el('p', { class: 'credit', text: look.credit }));
-      if (isLink(look.reveal_link)) body.push(el('p', {}, [el('a', { href: look.reveal_link, target: '_blank', rel: 'noopener', text: t(look.reveal_image_url ? 'source' : 'real') })]));
+      if (isLink(look.reveal_link)) body.push(el('p', {}, [el('a', { href: look.reveal_link, target: '_blank', rel: 'noopener', text: t(look.reveal_image_url && !look.art ? 'source' : 'real') })]));
     }
     if (look.problem) body.push(el('p', { class: 'msg bad', role: 'alert', text: t('failed') }));
     var stars = el('div', { class: 'stars' }, [1, 2, 3, 4, 5].map(function (n) {
@@ -274,7 +274,11 @@
         ]),
         run > 1 ? el('span', { class: 'streak', text: '🔥 ' + run }) : null
       ]),
-      look.revealed && look.reveal_image_url ? el('div', { class: 'who' }, [el('img', { src: look.reveal_image_url, alt: w.answer })]) : pictures(look),
+      // A star: their photo on the left, the pieces stacked on the right, like in the app.
+      look.revealed && look.reveal_image_url && look.art ? el('div', { class: 'pair' }, [
+        el('img', { src: look.reveal_image_url, alt: w.answer }),
+        el('div', {}, look.image_urls.map(function (url) { return el('img', { src: url, alt: '' }); }))
+      ]) : look.revealed && look.reveal_image_url ? el('div', { class: 'who' }, [el('img', { src: look.reveal_image_url, alt: w.answer })]) : pictures(look),
       el('div', { class: 'body' }, body)
     ]);
   }
