@@ -32,7 +32,10 @@
       guessed: 'Your guess is in. Come back tomorrow for the answer!', count1: '{n} guess so far.', count: '{n} guesses so far.',
       won: '✅ You guessed it!', lost: 'Your guess: {a}', percent: '{n}% guessed right', source: 'Learn more', real: 'See the real look',
       rate: 'Rate this outfit', average: 'Average {a} out of 5', star1: '{n} star', stars: '{n} stars',
-      share: 'Share', link: 'Send the link', again: 'Ready! Tap again', copied: 'Copied!', shareGuess: '🤫 I made my guess. The answer comes tomorrow. What’s yours?',
+      link: 'Copy link', more: 'More', again: 'Ready! Tap again',
+      postTo: 'Post it on {a}', save: '1. Save the picture', savePhone: 'Then tap Save Image. Or press and hold the picture above.', saveComputer: 'It goes to your Downloads.',
+      copy: '2. Copy the caption', open: '3. Open {a}', openPhone: 'Tap +, pick the picture, then paste the caption.', openComputer: 'Create a new post, pick the picture, then paste the caption.', openTikTok: 'If TikTok only accepts a video here, post it from your phone.',
+      noApp: 'No app? Use the website', close: 'Close', playFree: 'Play free at modtokapp.com/mystery', answerSoon: 'The answer comes tomorrow!', copied: 'Copied!', shareGuess: '🤫 I made my guess. The answer comes tomorrow. What’s yours?',
       shareWon: '✅ I guessed it!', shareLost: '❌ I got it wrong. Would you have known?', myRating: 'My rating', tomorrow: 'Answer tomorrow', every: 'A new mystery every day', from1: 'Source: {a}',
       soon: 'The first mystery is coming soon.', error: 'The mystery could not load. Please check your connection and try again.', retry: 'Try again', failed: 'That was not saved. Please try again.',
       mailTitle: 'Get it every morning', mailText: 'We’ll email you the new mystery and the last answer. Free, no account needed.', email: 'Email address',
@@ -53,7 +56,10 @@
       guessed: 'Votre réponse est enregistrée. Revenez demain pour la solution !', count1: '{n} réponse pour l’instant.', count: '{n} réponses pour l’instant.',
       won: '✅ Vous avez trouvé !', lost: 'Votre réponse : {a}', percent: '{n} % ont trouvé', source: 'En savoir plus', real: 'Voir la vraie tenue',
       rate: 'Notez cette tenue', average: 'Moyenne : {a} sur 5', star1: '{n} étoile', stars: '{n} étoiles',
-      share: 'Partager', link: 'Envoyer le lien', again: 'Prêt ! Touchez encore', copied: 'Copié !', shareGuess: '🤫 J’ai donné ma réponse. La solution arrive demain. Et la vôtre ?',
+      link: 'Copier le lien', more: 'Plus', again: 'Prêt ! Touchez encore',
+      postTo: 'Publier sur {a}', save: '1. Enregistrer l’image', savePhone: 'Touchez ensuite Enregistrer l’image. Ou gardez le doigt sur l’image ci-dessus.', saveComputer: 'Elle va dans vos Téléchargements.',
+      copy: '2. Copier la légende', open: '3. Ouvrir {a}', openPhone: 'Touchez +, choisissez l’image, puis collez la légende.', openComputer: 'Créez une publication, choisissez l’image, puis collez la légende.', openTikTok: 'Si TikTok n’accepte qu’une vidéo ici, publiez depuis votre téléphone.',
+      noApp: 'Pas l’appli ? Utilisez le site', close: 'Fermer', playFree: 'Jouez gratuitement sur modtokapp.com/mystery', answerSoon: 'La réponse arrive demain !', copied: 'Copié !', shareGuess: '🤫 J’ai donné ma réponse. La solution arrive demain. Et la vôtre ?',
       shareWon: '✅ J’ai trouvé !', shareLost: '❌ Raté ! Et vous, auriez-vous trouvé ?', myRating: 'Ma note', tomorrow: 'Réponse demain', every: 'Un nouveau mystère chaque jour', from1: 'Source : {a}',
       soon: 'Le premier mystère arrive bientôt.', error: 'Impossible de charger le mystère. Vérifiez votre connexion et réessayez.', retry: 'Réessayer', failed: 'Rien n’a été enregistré. Réessayez.',
       mailTitle: 'Recevez-le chaque matin', mailText: 'Nous vous enverrons le nouveau mystère et la dernière réponse. Gratuit, sans compte.', email: 'Adresse courriel',
@@ -162,14 +168,18 @@
     if (look.my_stars) lines.push(t('myRating') + ': ' + new Array(look.my_stars + 1).join('⭐️'));
     return lines.join('\n');
   }
-  /** Sends the words and the link, for messages. Instagram and TikTok only take pictures: see sharePicture. */
-  function shareLink(look, button) {
-    var text = shareText(look);
-    if (navigator.share) { navigator.share({ text: text + '\n' + PAGE }).catch(function () {}); return; }
-    navigator.clipboard.writeText(text + '\n' + PAGE).then(function () {
+  function copy(text, button, label) {
+    var done = function () {
       button.textContent = t('copied');
-      setTimeout(function () { button.textContent = t('link'); }, 1800);
-    }).catch(function () { window.prompt(t('share'), text + ' ' + PAGE); });
+      setTimeout(function () { button.textContent = label; }, 1800);
+    };
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done).catch(function () { window.prompt(label, text); });
+  }
+  /** The words to paste under the picture on Instagram or TikTok. */
+  function caption(look) {
+    var w = words(look), title = t(look.kind === 'when' ? 'when' : 'who') + ' 👀';
+    if (look.revealed) title = t(look.kind === 'when' ? 'from' : 'wore', { a: w.answer });
+    return [title, GAME + ' #' + look.look_number, look.revealed ? w.story : w.clue, t('playFree') + (look.revealed ? '' : '. ' + t('answerSoon')), '#ModMystery #ModTok #FashionTrivia #OOTD #GuessWho'].filter(Boolean).join('\n');
   }
 
   /**
@@ -270,21 +280,58 @@
     post.ready.catch(function () { if (look.post === post) look.post = null; }); // try again at the next tap
     return post;
   }
-  /** Shares the picture alone: with words beside it, Instagram and TikTok can drop out of the share sheet. */
-  function sharePicture(look, button) {
+  var APPS = {
+    instagram: { name: 'Instagram', app: 'instagram://', site: 'https://www.instagram.com/' },
+    tiktok: { name: 'TikTok', app: 'snssdk1233://', site: 'https://www.tiktok.com/upload' }
+  };
+  var IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  var PHONE = IPHONE || /Android/.test(navigator.userAgent);
+  function canShare(file) { return Boolean(PHONE && navigator.canShare && navigator.canShare({ files: [file] })); }
+
+  function download(file) {
+    var link = el('a', { href: URL.createObjectURL(file), download: file.name });
+    document.body.appendChild(link); link.click(); link.remove();
+  }
+  /** On a phone, opens the share sheet with the picture alone (it has Save Image). On a computer, downloads it. */
+  function sharePicture(look, button, label) {
     var send = function (file) {
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file] }).then(function () { button.textContent = t('share'); }).catch(function (error) {
-          if (error.name === 'NotAllowedError') button.textContent = t('again'); // the tap was too long ago
-        });
-      }
-      var link = el('a', { href: URL.createObjectURL(file), download: file.name });
-      document.body.appendChild(link); link.click(); link.remove();
+      if (!canShare(file)) { download(file); return; }
+      return navigator.share({ files: [file] }).then(function () { button.textContent = label; }).catch(function (error) {
+        if (error.name === 'NotAllowedError') button.textContent = t('again'); // the tap was too long ago
+      });
     };
     var post = prepare(look);
     if (post.file) { send(post.file); return; }
     button.disabled = true;
     post.ready.then(send).catch(function () { look.problem = true; render(); }).then(function () { button.disabled = false; });
+  }
+
+  /**
+   * A web page can't hand a picture straight to Instagram or TikTok, and the share sheet doesn't always list them.
+   * So each has its own three steps: save the picture, copy the caption, open the app.
+   */
+  function postSteps(look) {
+    var app = APPS[look.posting], image = el('img', { alt: '' }), copyLabel = t('copy'), saveLabel = t('save');
+    prepare(look).ready.then(function (file) { image.src = URL.createObjectURL(file); }).catch(function () { image.remove(); });
+    return el('div', { class: 'post', id: 'post-' + look.id, role: 'group', 'aria-label': t('postTo', { a: app.name }) }, [
+      el('div', { class: 'postTop' }, [
+        el('h3', { text: t('postTo', { a: app.name }) }),
+        el('button', { class: 'pill', type: 'button', text: t('close'), onclick: function () { look.posting = null; render(); } })
+      ]),
+      image,
+      el('button', { class: 'main', type: 'button', text: saveLabel, onclick: function () { sharePicture(look, this, saveLabel); } }),
+      el('p', { class: 'muted', text: t(PHONE ? 'savePhone' : 'saveComputer') }),
+      el('button', { class: 'main', type: 'button', text: copyLabel, onclick: function () { copy(caption(look), this, copyLabel); } }),
+      el('p', { class: 'muted caption', text: caption(look) }),
+      el('a', { class: 'main', href: IPHONE ? app.app : app.site, target: IPHONE ? null : '_blank', rel: 'noopener', text: t('open', { a: app.name }) }),
+      el('p', { class: 'muted', text: t(PHONE ? 'openPhone' : 'openComputer') + (!PHONE && look.posting === 'tiktok' ? ' ' + t('openTikTok') : '') }),
+      IPHONE ? el('p', { class: 'muted' }, [el('a', { href: app.site, target: '_blank', rel: 'noopener', text: t('noApp') })]) : null
+    ]);
+  }
+
+  function showSteps(look) {
+    var steps = byId('post-' + look.id);
+    if (steps) steps.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function star(on) {
@@ -337,11 +384,14 @@
     }));
     body.push(el('div', { class: 'foot' }, [
       el('div', {}, [el('p', { class: 'muted', text: look.my_stars ? t('average', { a: Number(look.rating_average).toFixed(1) }) : t('rate') }), stars]),
-      el('div', { class: 'share' }, [
-        el('button', { class: 'pill', type: 'button', text: t('link'), onclick: function () { shareLink(look, this); } }),
-        el('button', { class: 'pill dark', type: 'button', text: t('share'), onclick: function () { sharePicture(look, this); } })
-      ])
+      el('div', { class: 'share' }, Object.keys(APPS).map(function (key) {
+        return el('button', { class: 'pill dark', type: 'button', text: APPS[key].name, 'aria-expanded': String(look.posting === key), 'data-key': look.id + key, onclick: function () { look.posting = look.posting === key ? null : key; render(); showSteps(look); } });
+      }).concat([
+        PHONE && navigator.canShare ? el('button', { class: 'pill', type: 'button', text: t('more'), onclick: function () { sharePicture(look, this, t('more')); } }) : null,
+        el('button', { class: 'pill', type: 'button', text: t('link'), onclick: function () { copy(shareText(look) + '\n' + PAGE, this, t('link')); } })
+      ]))
     ]));
+    if (look.posting) body.push(postSteps(look));
     return el('article', { class: 'card' }, [
       el('div', { class: 'top' }, [
         el('div', {}, [
