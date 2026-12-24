@@ -32,7 +32,7 @@
       guessed: 'Your guess is in. Come back tomorrow for the answer!', count1: '{n} guess so far.', count: '{n} guesses so far.',
       won: '✅ You guessed it!', lost: 'Your guess: {a}', percent: '{n}% guessed right', source: 'Learn more', real: 'See the real look',
       rate: 'Rate this outfit', average: 'Average {a} out of 5', star1: '{n} star', stars: '{n} stars',
-      share: 'Share', picture: 'Picture to post', copied: 'Copied!', shareGuess: '🤫 I made my guess. The answer comes tomorrow. What’s yours?',
+      share: 'Share', link: 'Send the link', again: 'Ready! Tap again', copied: 'Copied!', shareGuess: '🤫 I made my guess. The answer comes tomorrow. What’s yours?',
       shareWon: '✅ I guessed it!', shareLost: '❌ I got it wrong. Would you have known?', myRating: 'My rating', tomorrow: 'Answer tomorrow', every: 'A new mystery every day', from1: 'Source: {a}',
       soon: 'The first mystery is coming soon.', error: 'The mystery could not load. Please check your connection and try again.', retry: 'Try again', failed: 'That was not saved. Please try again.',
       mailTitle: 'Get it every morning', mailText: 'We’ll email you the new mystery and the last answer. Free, no account needed.', email: 'Email address',
@@ -53,7 +53,7 @@
       guessed: 'Votre réponse est enregistrée. Revenez demain pour la solution !', count1: '{n} réponse pour l’instant.', count: '{n} réponses pour l’instant.',
       won: '✅ Vous avez trouvé !', lost: 'Votre réponse : {a}', percent: '{n} % ont trouvé', source: 'En savoir plus', real: 'Voir la vraie tenue',
       rate: 'Notez cette tenue', average: 'Moyenne : {a} sur 5', star1: '{n} étoile', stars: '{n} étoiles',
-      share: 'Partager', picture: 'Image à publier', copied: 'Copié !', shareGuess: '🤫 J’ai donné ma réponse. La solution arrive demain. Et la vôtre ?',
+      share: 'Partager', link: 'Envoyer le lien', again: 'Prêt ! Touchez encore', copied: 'Copié !', shareGuess: '🤫 J’ai donné ma réponse. La solution arrive demain. Et la vôtre ?',
       shareWon: '✅ J’ai trouvé !', shareLost: '❌ Raté ! Et vous, auriez-vous trouvé ?', myRating: 'Ma note', tomorrow: 'Réponse demain', every: 'Un nouveau mystère chaque jour', from1: 'Source : {a}',
       soon: 'Le premier mystère arrive bientôt.', error: 'Impossible de charger le mystère. Vérifiez votre connexion et réessayez.', retry: 'Réessayer', failed: 'Rien n’a été enregistré. Réessayez.',
       mailTitle: 'Recevez-le chaque matin', mailText: 'Nous vous enverrons le nouveau mystère et la dernière réponse. Gratuit, sans compte.', email: 'Adresse courriel',
@@ -162,12 +162,13 @@
     if (look.my_stars) lines.push(t('myRating') + ': ' + new Array(look.my_stars + 1).join('⭐️'));
     return lines.join('\n');
   }
-  function share(look, button) {
+  /** Sends the words and the link, for messages. Instagram and TikTok only take pictures: see sharePicture. */
+  function shareLink(look, button) {
     var text = shareText(look);
     if (navigator.share) { navigator.share({ text: text + '\n' + PAGE }).catch(function () {}); return; }
     navigator.clipboard.writeText(text + '\n' + PAGE).then(function () {
       button.textContent = t('copied');
-      setTimeout(function () { button.textContent = t('share'); }, 1800);
+      setTimeout(function () { button.textContent = t('link'); }, 1800);
     }).catch(function () { window.prompt(t('share'), text + ' ' + PAGE); });
   }
 
@@ -254,14 +255,36 @@
       return new Promise(function (resolve, reject) { canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error('no picture')); }, 'image/jpeg', 0.92); });
     });
   }
+  /**
+   * The picture is made before anyone taps Share, because iPhones only open the share sheet right after a tap.
+   * It is made again when the stars or the language change.
+   */
+  function prepare(look) {
+    var key = [look.id, look.revealed, look.my_stars, lang].join();
+    if (look.post && look.post.key === key) return look.post;
+    var post = look.post = { key: key, file: null };
+    post.ready = picture(look).then(function (blob) {
+      post.file = new File([blob], 'mod-mystery-' + look.look_number + (look.revealed ? '-answer' : '') + '.jpg', { type: 'image/jpeg' });
+      return post.file;
+    });
+    post.ready.catch(function () { if (look.post === post) look.post = null; }); // try again at the next tap
+    return post;
+  }
+  /** Shares the picture alone: with words beside it, Instagram and TikTok can drop out of the share sheet. */
   function sharePicture(look, button) {
-    button.disabled = true;
-    picture(look).then(function (blob) {
-      var file = new File([blob], 'mod-mystery-' + look.look_number + '.jpg', { type: 'image/jpeg' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file] }).catch(function () {});
-      var link = el('a', { href: URL.createObjectURL(blob), download: file.name });
+    var send = function (file) {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file] }).then(function () { button.textContent = t('share'); }).catch(function (error) {
+          if (error.name === 'NotAllowedError') button.textContent = t('again'); // the tap was too long ago
+        });
+      }
+      var link = el('a', { href: URL.createObjectURL(file), download: file.name });
       document.body.appendChild(link); link.click(); link.remove();
-    }).catch(function () { look.problem = true; render(); }).then(function () { button.disabled = false; });
+    };
+    var post = prepare(look);
+    if (post.file) { send(post.file); return; }
+    button.disabled = true;
+    post.ready.then(send).catch(function () { look.problem = true; render(); }).then(function () { button.disabled = false; });
   }
 
   function star(on) {
@@ -315,8 +338,8 @@
     body.push(el('div', { class: 'foot' }, [
       el('div', {}, [el('p', { class: 'muted', text: look.my_stars ? t('average', { a: Number(look.rating_average).toFixed(1) }) : t('rate') }), stars]),
       el('div', { class: 'share' }, [
-        el('button', { class: 'pill', type: 'button', text: t('picture'), onclick: function () { sharePicture(look, this); } }),
-        el('button', { class: 'pill dark', type: 'button', text: t('share'), onclick: function () { share(look, this); } })
+        el('button', { class: 'pill', type: 'button', text: t('link'), onclick: function () { shareLink(look, this); } }),
+        el('button', { class: 'pill dark', type: 'button', text: t('share'), onclick: function () { sharePicture(look, this); } })
       ])
     ]));
     return el('article', { class: 'card' }, [
@@ -343,6 +366,7 @@
     if (state === 'error') game.appendChild(el('section', { class: 'box' }, [el('h1', { text: GAME }), el('p', { text: t('error') }), el('button', { class: 'main', type: 'button', text: t('retry'), onclick: load })]));
     else if (state === 'ready' && !looks.length) game.appendChild(el('section', { class: 'box' }, [el('h1', { text: GAME }), el('p', { text: t('soon') })]));
     else { var run = looks.length ? streak() : 0; looks.forEach(function (look, i) { (i ? past : game).appendChild(card(look, i === 0, i === 0 ? run : 0)); }); }
+    looks.forEach(prepare);
     if (focused) { var again = document.querySelector('[data-key="' + focused + '"]'); if (again && !again.disabled) again.focus({ preventScroll: true }); }
   }
 
