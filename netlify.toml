@@ -15,6 +15,12 @@
   to = "/open.html"
   status = 200
 
+# The daily game (played on the web without an account).
+[[redirects]]
+  from = "/mystery"
+  to = "/mystery.html"
+  status = 200
+
 [[headers]]
   for = "/.well-known/apple-app-site-association"
   [headers.values]
