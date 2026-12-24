@@ -32,8 +32,8 @@
       guessed: 'Your guess is in. Come back tomorrow for the answer!', count1: '{n} guess so far.', count: '{n} guesses so far.',
       won: '✅ You guessed it!', lost: 'Your guess: {a}', percent: '{n}% guessed right', source: 'Learn more', real: 'See the real look',
       rate: 'Rate this outfit', average: 'Average {a} out of 5', star1: '{n} star', stars: '{n} stars',
-      share: 'Share', picture: 'Picture for Instagram', copied: 'Copied!', shareGuess: '🤫 I made my guess. The answer comes tomorrow. What’s yours?',
-      shareWon: '✅ I guessed it!', shareLost: '❌ I got it wrong. Would you have known?', myRating: 'My rating', tomorrow: 'Answer tomorrow', every: 'A new mystery every day',
+      share: 'Share', picture: 'Picture to post', copied: 'Copied!', shareGuess: '🤫 I made my guess. The answer comes tomorrow. What’s yours?',
+      shareWon: '✅ I guessed it!', shareLost: '❌ I got it wrong. Would you have known?', myRating: 'My rating', tomorrow: 'Answer tomorrow', every: 'A new mystery every day', from1: 'Source: {a}',
       soon: 'The first mystery is coming soon.', error: 'The mystery could not load. Please check your connection and try again.', retry: 'Try again', failed: 'That was not saved. Please try again.',
       mailTitle: 'Get it every morning', mailText: 'We’ll email you the new mystery and the last answer. Free, no account needed.', email: 'Email address',
       agree: 'Yes, email me the daily ' + GAME + ' from ModTok (Modtok Technologies Inc.). I can unsubscribe at any time.',
@@ -53,8 +53,8 @@
       guessed: 'Votre réponse est enregistrée. Revenez demain pour la solution !', count1: '{n} réponse pour l’instant.', count: '{n} réponses pour l’instant.',
       won: '✅ Vous avez trouvé !', lost: 'Votre réponse : {a}', percent: '{n} % ont trouvé', source: 'En savoir plus', real: 'Voir la vraie tenue',
       rate: 'Notez cette tenue', average: 'Moyenne : {a} sur 5', star1: '{n} étoile', stars: '{n} étoiles',
-      share: 'Partager', picture: 'Image pour Instagram', copied: 'Copié !', shareGuess: '🤫 J’ai donné ma réponse. La solution arrive demain. Et la vôtre ?',
-      shareWon: '✅ J’ai trouvé !', shareLost: '❌ Raté ! Et vous, auriez-vous trouvé ?', myRating: 'Ma note', tomorrow: 'Réponse demain', every: 'Un nouveau mystère chaque jour',
+      share: 'Partager', picture: 'Image à publier', copied: 'Copié !', shareGuess: '🤫 J’ai donné ma réponse. La solution arrive demain. Et la vôtre ?',
+      shareWon: '✅ J’ai trouvé !', shareLost: '❌ Raté ! Et vous, auriez-vous trouvé ?', myRating: 'Ma note', tomorrow: 'Réponse demain', every: 'Un nouveau mystère chaque jour', from1: 'Source : {a}',
       soon: 'Le premier mystère arrive bientôt.', error: 'Impossible de charger le mystère. Vérifiez votre connexion et réessayez.', retry: 'Réessayer', failed: 'Rien n’a été enregistré. Réessayez.',
       mailTitle: 'Recevez-le chaque matin', mailText: 'Nous vous enverrons le nouveau mystère et la dernière réponse. Gratuit, sans compte.', email: 'Adresse courriel',
       agree: 'Oui, envoyez-moi chaque jour ' + GAME + ' de ModTok (Modtok Technologies Inc.) par courriel. Je peux me désabonner à tout moment.',
@@ -171,46 +171,86 @@
     }).catch(function () { window.prompt(t('share'), text + ' ' + PAGE); });
   }
 
-  /** A 1080 x 1920 picture for an Instagram Story, with your stars. It never shows the answer. */
+  /**
+   * A 1080 x 1350 post for Instagram, Facebook or anywhere else, with your stars.
+   * The first day it shows the clothes and the four names; the next day it shows the answer,
+   * with the free-licence photo and its credit when there is one, or the source's address when there isn't.
+   */
   function picture(look) {
-    var canvas = el('canvas'); canvas.width = 1080; canvas.height = 1920;
-    var c = canvas.getContext('2d');
+    var W = 1080, H = 1350, w = words(look), canvas = el('canvas'); canvas.width = W; canvas.height = H;
+    var c = canvas.getContext('2d'), family = '"Archivo","Helvetica Neue",Arial,sans-serif';
     var load = function (url) {
       return new Promise(function (resolve, reject) {
         var image = new Image(); image.crossOrigin = 'anonymous';
         image.onload = function () { resolve(image); }; image.onerror = reject; image.src = url;
       });
     };
-    var urls = look.image_urls.slice(0, 4);
-    return Promise.all([load('/images/logo.png'), document.fonts ? document.fonts.ready : null].concat(urls.map(load))).then(function (all) {
-      var logo = all[0], pictures = all.slice(2);
-      c.fillStyle = '#F5F0EB'; c.fillRect(0, 0, 1080, 1920);
-      var logoHeight = 150; c.drawImage(logo, 540 - logo.width * logoHeight / logo.height / 2, 130, logo.width * logoHeight / logo.height, logoHeight);
-      var top = 340, height = 980, left = 70, width = 940, gap = 10;
-      var columns = pictures.length === 1 ? 1 : 2, rows = Math.ceil(pictures.length / columns);
-      pictures.forEach(function (image, i) {
-        var last = pictures.length === 3 && i === 2;
-        var w = last ? width : (width - gap * (columns - 1)) / columns, h = (height - gap * (rows - 1)) / rows;
-        var x = left + (i % columns) * (w + gap), y = top + Math.floor(i / columns) * (h + gap);
-        if (last) x = left;
-        // Every picture is shown whole.
-        var fill = Math.min(w / image.width, h / image.height);
-        c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = look.art ? '#F5F0EB' : '#fff'; c.fillRect(x, y, w, h);
-        c.drawImage(image, x + (w - image.width * fill) / 2, y + (h - image.height * fill) / 2, image.width * fill, image.height * fill);
-        c.restore();
+    var draw = function (image, x, y, width, height, fill) {
+      var scale = (fill ? Math.max : Math.min)(width / image.width, height / image.height);
+      c.save(); c.beginPath(); c.rect(x, y, width, height); c.clip();
+      c.drawImage(image, x + (width - image.width * scale) / 2, y + (height - image.height * scale) / 2, image.width * scale, image.height * scale);
+      c.restore();
+    };
+    // One centred line, made smaller until it fits.
+    var line = function (text, y, weight, size, color, max) {
+      c.fillStyle = color; c.textAlign = 'center';
+      do { c.font = weight + ' ' + size + 'px ' + family; size -= 2; } while (size > 16 && c.measureText(text).width > (max || 960));
+      c.fillText(text, W / 2, y);
+    };
+    var wrap = function (text, width) {
+      var lines = [''];
+      text.split(' ').forEach(function (word) {
+        var last = lines[lines.length - 1], next = last ? last + ' ' + word : word;
+        if (last && c.measureText(next).width > width) lines.push(word); else lines[lines.length - 1] = next;
       });
-      c.textAlign = 'center';
-      c.fillStyle = '#1A1A1A';
-      var family = '"Archivo","Helvetica Neue",Arial,sans-serif';
-      c.font = '800 66px ' + family; c.fillText(GAME + ' #' + look.look_number, 540, 1430);
-      c.font = '600 46px ' + family; c.fillText(t(look.kind === 'when' ? 'when' : 'who'), 540, 1500);
-      if (look.my_stars) {
-        c.fillStyle = '#E8736A'; c.font = '800 70px Arial,sans-serif';
-        c.fillText('★★★★★'.slice(0, look.my_stars) + '☆☆☆☆☆'.slice(look.my_stars), 540, 1595);
-        c.fillStyle = '#6A615B'; c.font = '600 34px ' + family; c.fillText(t('myRating'), 540, 1642);
+      return lines;
+    };
+    var photo = look.revealed && look.reveal_image_url;
+    var urls = look.image_urls.slice(0, 4);
+    return Promise.all([load('/images/logo.png'), photo ? load(look.reveal_image_url) : null, document.fonts ? document.fonts.ready : null].concat(urls.map(load))).then(function (all) {
+      var logo = all[0], face = all[1], pieces = all.slice(3);
+      c.fillStyle = '#F5F0EB'; c.fillRect(0, 0, W, H);
+      c.drawImage(logo, W / 2 - logo.width * 84 / logo.height / 2, 36, logo.width * 84 / logo.height, 84);
+      line(GAME.toUpperCase() + ' #' + look.look_number + (look.revealed ? ' · ' + t('answer') : ''), 166, '700', 28, '#B4483F');
+      line(look.revealed ? t(look.kind === 'when' ? 'from' : 'wore', { a: w.answer }) : t(look.kind === 'when' ? 'when' : 'who'), 232, '800', 64, '#1A1A1A');
+
+      var top = 268, gap = 8, bottom;
+      if (face) {
+        var height = 830, width = Math.round(height / 1.05), left = (W - width) / 2, side = Math.round((width - gap) / 2.7);
+        draw(face, left, top, width - side - gap, height, true);
+        var each = (height - gap * (pieces.length - 1)) / pieces.length;
+        pieces.forEach(function (image, i) { draw(image, left + width - side, top + i * (each + gap), side, each, look.art); });
+        bottom = top + height;
+      } else {
+        var wide = 820, tall = 682, columns = pieces.length === 1 ? 1 : 2, rows = Math.ceil(pieces.length / columns);
+        var across = (wide - gap * (columns - 1)) / columns, down = (tall - gap * (rows - 1)) / rows;
+        pieces.forEach(function (image, i) {
+          var alone = pieces.length === 3 && i === 2;
+          draw(image, (W - wide) / 2 + (alone ? 0 : (i % columns) * (across + gap)), top + Math.floor(i / columns) * (down + gap), alone ? wide : across, down);
+        });
+        bottom = top + tall;
       }
-      c.fillStyle = '#6A615B'; c.font = '500 36px ' + family; c.fillText(t(look.revealed ? 'every' : 'tomorrow'), 540, 1705);
-      c.fillStyle = '#1A1A1A'; c.font = '800 44px ' + family; c.fillText('modtokapp.com/mystery', 540, 1775);
+
+      if (!look.revealed) {
+        if (w.clue) line(w.clue, bottom + 44, '500', 28, '#6A615B', 920);
+        w.choices.forEach(function (name, i) {
+          var x = 130 + (i % 2) * 415, y = bottom + 66 + Math.floor(i / 2) * 78;
+          c.fillStyle = '#fff'; c.fillRect(x, y, 405, 68);
+          c.save(); c.translate(x + 202 - W / 2, 0); line(name, y + 45, '700', 32, '#1A1A1A', 375); c.restore();
+        });
+      } else {
+        var source = !photo && isLink(look.reveal_link) ? new URL(look.reveal_link).hostname.replace(/^www\./, '') : '';
+        var small = [look.credit, source && t('from1', { a: source })].filter(Boolean).join(' ');
+        if (!photo && w.story) {
+          c.font = '500 28px ' + family;
+          wrap(w.story, 820).slice(0, 5).forEach(function (text, i) { line(text, bottom + 50 + i * 37, '500', 28, '#1A1A1A'); });
+        }
+        c.font = '500 19px ' + family;
+        var notes = wrap(small, 860), start = photo ? bottom + 32 : 1236 - notes.length * 25;
+        notes.forEach(function (text, i) { line(text, start + i * 25, '500', 19, '#6A615B'); });
+      }
+      if (look.my_stars) line(t('myRating') + ' ' + '★★★★★'.slice(0, look.my_stars) + '☆☆☆☆☆'.slice(look.my_stars), 1266, '700', 34, '#B4483F');
+      line((look.revealed ? t('every') : t('tomorrow')) + ' · modtokapp.com/mystery', 1318, '800', 34, '#1A1A1A');
       return new Promise(function (resolve, reject) { canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error('no picture')); }, 'image/jpeg', 0.92); });
     });
   }
@@ -238,6 +278,19 @@
     }));
   }
 
+  /** The title of an answer. The name is a link to where the look comes from. */
+  function answerTitle(look, name) {
+    var parts = t(look.kind === 'when' ? 'from' : 'wore', { a: '\n' }).split('\n');
+    return [document.createTextNode(parts[0]),
+      isLink(look.reveal_link) ? el('a', { href: look.reveal_link, target: '_blank', rel: 'noopener', text: name }) : document.createTextNode(name),
+      document.createTextNode(parts[1])];
+  }
+  function creditLine(text) {
+    return el('p', { class: 'credit' }, text.split(/(commons\.wikimedia\.org\/\?curid=\d+)/).map(function (part, i) {
+      return i % 2 ? el('a', { href: 'https://' + part, target: '_blank', rel: 'noopener', text: part }) : document.createTextNode(part);
+    }));
+  }
+
   function card(look, first, run) {
     var w = words(look), guessed = look.my_guess != null, body = [];
     if (!look.revealed) {
@@ -252,7 +305,7 @@
       if (guessed) body.push(el('p', { class: 'result' + (look.my_guess === look.answer_index ? ' won' : ''), text: look.my_guess === look.answer_index ? t('won') : t('lost', { a: w.choices[look.my_guess] }) }));
       if (look.guess_count) body.push(el('p', { class: 'muted', text: t('percent', { n: Math.round((look.correct_count || 0) / look.guess_count * 100) }) }));
       if (w.story) body.push(el('p', { text: w.story }));
-      if (look.credit) body.push(el('p', { class: 'credit', text: look.credit }));
+      if (look.credit) body.push(creditLine(look.credit));
       if (isLink(look.reveal_link)) body.push(el('p', {}, [el('a', { href: look.reveal_link, target: '_blank', rel: 'noopener', text: t(look.reveal_image_url && !look.star ? 'source' : 'real') })]));
     }
     if (look.problem) body.push(el('p', { class: 'msg bad', role: 'alert', text: t('failed') }));
@@ -270,7 +323,7 @@
       el('div', { class: 'top' }, [
         el('div', {}, [
           el('p', { class: 'kicker', text: GAME.toUpperCase() + ' #' + look.look_number + (look.revealed ? ' · ' + t('answer') : '') }),
-          el(first ? 'h1' : 'h2', { text: look.revealed ? t(look.kind === 'when' ? 'from' : 'wore', { a: w.answer }) : t(look.kind === 'when' ? 'when' : 'who') })
+          look.revealed ? el(first ? 'h1' : 'h2', {}, answerTitle(look, w.answer)) : el(first ? 'h1' : 'h2', { text: t(look.kind === 'when' ? 'when' : 'who') })
         ]),
         run > 1 ? el('span', { class: 'streak', text: '🔥 ' + run }) : null
       ]),
