@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.modtok.app",
+      "sha256_cert_fingerprints": [
+        "59:11:88:B8:D7:10:12:AA:61:51:5E:5E:CD:D6:BD:0E:4E:F5:75:EC:80:8C:37:0E:E2:03:19:AC:62:60:1C:22",
+        "CB:BD:A1:3A:8A:2F:C2:1D:FF:FA:89:57:AE:34:A0:A8:04:6C:3B:F2:01:BD:CB:5E:33:B8:D3:D8:10:13:56:EE",
+        "7B:37:10:5C:0A:E3:CD:54:B5:49:D5:FE:AB:A6:4B:3A:B5:DA:1B:82:79:F5:AB:40:10:4C:97:D8:7B:D3:EC:B1"
+      ]
+    }
+  }
+]

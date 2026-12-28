@@ -25,3 +25,10 @@
   for = "/.well-known/apple-app-site-association"
   [headers.values]
     Content-Type = "application/json"
+
+
+# Lets Android open shared ModTok links in the app (codes from Play Console > Deep links).
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"
